@@ -129,7 +129,7 @@
                     <p class="text-xs text-ink-muted dark:text-night-muted mt-0.5" x-text="dosen.prodi"></p>
                     <div class="flex flex-wrap gap-1.5 mt-3">
                         <template x-if="dosen.tags.length === 0">
-                            <span class="text-xs text-ink-muted dark:text-night-muted">[PERLU DIISI]</span>
+                            <span class="text-xs text-ink-muted dark:text-night-muted">Bidang riset belum dicantumkan</span>
                         </template>
                         <template x-for="tag in dosen.tags" :key="tag">
                             <button type="button"
@@ -154,7 +154,7 @@
     </div>
 
     <p class="mt-8 text-xs text-ink-muted dark:text-night-muted">
-        Catatan: Alamat email akademik, NIP, dan tautan publikasi dosen ditandai [PERLU DIISI] hingga kolom data tersedia di basis data program studi.
+        Catatan: Alamat email akademik, NIP, dan tautan publikasi (Google Scholar/SINTA) akan ditampilkan setelah pembaruan direktori program studi.
     </p>
 </div>
 @endsection

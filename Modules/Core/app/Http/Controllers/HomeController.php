@@ -16,6 +16,7 @@ class HomeController extends Controller
     public function index()
     {
         $karyas = Karya::where('status_validasi', 'accepted')
+            ->where('judul', 'not like', 'Karya Contoh%')
             ->with(['reviews.user'])
             ->orderBy('created_at', 'desc')
             ->limit(4)
@@ -32,7 +33,9 @@ class HomeController extends Controller
 
         $stats = Cache::remember('home_stats', 600, function () {
             return [
-                'karyas_count' => Karya::where('status_validasi', 'accepted')->count(),
+                'karyas_count' => Karya::where('status_validasi', 'accepted')
+                    ->where('judul', 'not like', 'Karya Contoh%')
+                    ->count(),
                 'dosens_count' => Dosen::count(),
                 'matkuls_count' => MataKuliah::count(),
             ];
@@ -168,6 +171,7 @@ class HomeController extends Controller
         ];
 
         $karyas = Karya::where('status_validasi', 'accepted')
+            ->where('judul', 'not like', 'Karya Contoh%')
             ->select('id', 'updated_at')
             ->orderByDesc('updated_at')
             ->get();

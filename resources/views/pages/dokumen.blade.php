@@ -40,31 +40,31 @@
                 @empty
                     <tr>
                         <td class="px-5 sm:px-6 py-4 font-mono text-xs text-ink-muted dark:text-night-muted">DOC-01</td>
-                        <td class="px-5 sm:px-6 py-4 text-sm text-ink dark:text-night-ink">Buku Pedoman Akademik TRPL SV IPB <span class="font-mono text-xs text-sv dark:text-sv-dark ml-1">[PERLU DIISI]</span></td>
+                        <td class="px-5 sm:px-6 py-4 text-sm text-ink dark:text-night-ink">Buku Pedoman Akademik TRPL SV IPB</td>
                         <td class="px-5 sm:px-6 py-4 text-sm text-ink-muted dark:text-night-muted">Akademik</td>
                         <td class="px-5 sm:px-6 py-4 font-mono text-xs text-ink-muted dark:text-night-muted">PDF</td>
-                        <td class="px-5 sm:px-6 py-4 text-right text-xs font-mono text-ink-muted dark:text-night-muted">Belum diunggah</td>
+                        <td class="px-5 sm:px-6 py-4 text-right text-xs font-mono text-ink-muted dark:text-night-muted">Segera tersedia</td>
                     </tr>
                     <tr>
                         <td class="px-5 sm:px-6 py-4 font-mono text-xs text-ink-muted dark:text-night-muted">DOC-02</td>
-                        <td class="px-5 sm:px-6 py-4 text-sm text-ink dark:text-night-ink">Rencana Pembelajaran Semester (RPS) <span class="font-mono text-xs text-sv dark:text-sv-dark ml-1">[PERLU DIISI]</span></td>
+                        <td class="px-5 sm:px-6 py-4 text-sm text-ink dark:text-night-ink">Rencana Pembelajaran Semester (RPS)</td>
                         <td class="px-5 sm:px-6 py-4 text-sm text-ink-muted dark:text-night-muted">Kurikulum</td>
                         <td class="px-5 sm:px-6 py-4 font-mono text-xs text-ink-muted dark:text-night-muted">PDF</td>
-                        <td class="px-5 sm:px-6 py-4 text-right text-xs font-mono text-ink-muted dark:text-night-muted">Belum diunggah</td>
+                        <td class="px-5 sm:px-6 py-4 text-right text-xs font-mono text-ink-muted dark:text-night-muted">Segera tersedia</td>
                     </tr>
                     <tr>
                         <td class="px-5 sm:px-6 py-4 font-mono text-xs text-ink-muted dark:text-night-muted">DOC-03</td>
-                        <td class="px-5 sm:px-6 py-4 text-sm text-ink dark:text-night-ink">Panduan Enrichment Course &amp; Immersive Program <span class="font-mono text-xs text-sv dark:text-sv-dark ml-1">[PERLU DIISI]</span></td>
+                        <td class="px-5 sm:px-6 py-4 text-sm text-ink dark:text-night-ink">Panduan Enrichment Course &amp; Immersive Program</td>
                         <td class="px-5 sm:px-6 py-4 text-sm text-ink-muted dark:text-night-muted">Magang / MBKM</td>
                         <td class="px-5 sm:px-6 py-4 font-mono text-xs text-ink-muted dark:text-night-muted">PDF</td>
-                        <td class="px-5 sm:px-6 py-4 text-right text-xs font-mono text-ink-muted dark:text-night-muted">Belum diunggah</td>
+                        <td class="px-5 sm:px-6 py-4 text-right text-xs font-mono text-ink-muted dark:text-night-muted">Segera tersedia</td>
                     </tr>
                     <tr>
                         <td class="px-5 sm:px-6 py-4 font-mono text-xs text-ink-muted dark:text-night-muted">DOC-04</td>
-                        <td class="px-5 sm:px-6 py-4 text-sm text-ink dark:text-night-ink">Template Laporan Proyek Akhir <span class="font-mono text-xs text-sv dark:text-sv-dark ml-1">[PERLU DIISI]</span></td>
+                        <td class="px-5 sm:px-6 py-4 text-sm text-ink dark:text-night-ink">Template Laporan Proyek Akhir</td>
                         <td class="px-5 sm:px-6 py-4 text-sm text-ink-muted dark:text-night-muted">Proyek Akhir</td>
                         <td class="px-5 sm:px-6 py-4 font-mono text-xs text-ink-muted dark:text-night-muted">DOCX / PDF</td>
-                        <td class="px-5 sm:px-6 py-4 text-right text-xs font-mono text-ink-muted dark:text-night-muted">Belum diunggah</td>
+                        <td class="px-5 sm:px-6 py-4 text-right text-xs font-mono text-ink-muted dark:text-night-muted">Segera tersedia</td>
                     </tr>
                 @endforelse
             </tbody>

@@ -14,8 +14,8 @@
 <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 md:py-16">
     @if($agendas->isEmpty())
         <x-empty-state
-            title="Belum ada jadwal agenda terverifikasi"
-            description="[PERLU DIISI] Jadwal resmi seminar, kuliah tamu, dan kegiatan program studi akan ditampilkan di halaman ini setelah dimasukkan oleh pengelola."
+            title="Belum ada agenda aktif"
+            description="Jadwal resmi seminar, kuliah tamu, lokakarya, dan kegiatan program studi sedang diperbarui oleh pengelola."
             icon="calendar"
             :actionHref="route('berita.user')"
             actionLabel="Lihat Berita & Kegiatan" />
@@ -32,10 +32,10 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td class="px-5 py-4 font-mono text-xs text-ink-muted dark:text-night-muted">[PERLU DIISI]</td>
-                        <td class="px-5 py-4 text-sm text-ink-muted dark:text-night-muted">Contoh struktur jadwal (belum ada agenda aktif).</td>
+                        <td class="px-5 py-4 font-mono text-xs text-ink-muted dark:text-night-muted">Segera</td>
+                        <td class="px-5 py-4 text-sm text-ink-muted dark:text-night-muted">Belum ada jadwal kegiatan mendatang yang dipublikasikan.</td>
                         <td class="px-5 py-4 text-sm text-ink-muted dark:text-night-muted">-</td>
-                        <td class="px-5 py-4 text-right font-mono text-xs text-ink-muted dark:text-night-muted">Menunggu data</td>
+                        <td class="px-5 py-4 text-right font-mono text-xs text-ink-muted dark:text-night-muted">Diperbarui berkala</td>
                     </tr>
                 </tbody>
             </table>

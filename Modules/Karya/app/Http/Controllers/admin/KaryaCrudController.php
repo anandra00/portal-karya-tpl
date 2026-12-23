@@ -18,6 +18,7 @@ class KaryaCrudController extends Controller
     public function karyaUser(Request $request)
     {
         $query = Karya::where('status_validasi', 'accepted')
+            ->where('judul', 'not like', 'Karya Contoh%')
             ->with('reviews');
 
         $search = trim((string) ($request->input('search') ?? $request->input('judul') ?? ''));
@@ -46,7 +47,7 @@ class KaryaCrudController extends Controller
     {
         $karya = Karya::with('reviews.user')->findOrFail($id);
 
-        if ($karya->status_validasi !== 'accepted') {
+        if ($karya->status_validasi !== 'accepted' || str_starts_with($karya->judul, 'Karya Contoh')) {
             return redirect()->route('karya.public')
                 ->with('error', 'Karya ini belum disetujui atau tidak tersedia.');
         }
