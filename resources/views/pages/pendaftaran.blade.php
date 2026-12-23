@@ -22,21 +22,34 @@
             <div class="border border-rule dark:border-night-rule bg-white dark:bg-night-surface divide-y divide-rule dark:divide-night-rule text-sm">
                 <div class="p-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <span class="font-mono text-xs text-ipb dark:text-[#8FB0FF]">SNBP / SNBT</span>
-                    <span class="sm:col-span-2 text-ink-muted dark:text-night-muted">[PERLU DIISI: rincian daya tampung dan jadwal tahun berjalan]</span>
+                    <div class="sm:col-span-2 text-ink-muted dark:text-night-muted leading-relaxed space-y-1.5">
+                        <p class="text-ink dark:text-night-ink font-medium">Daya tampung referensi D4 TRPL: SNBP sekitar 56 kursi, SNBT sekitar 42 kursi.</p>
+                        <p>Pendaftaran nasional melalui panitia SNPMB. Kuota dan jadwal resmi diperbarui tiap tahun akademik di portal Admisi IPB dan SNPMB.</p>
+                    </div>
                 </div>
                 <div class="p-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <span class="font-mono text-xs text-ipb dark:text-[#8FB0FF]">Seleksi Mandiri IPB</span>
-                    <span class="sm:col-span-2 text-ink-muted dark:text-night-muted">[PERLU DIISI: syarat peserta dan tanggal pembukaan]</span>
+                    <div class="sm:col-span-2 text-ink-muted dark:text-night-muted leading-relaxed space-y-1.5">
+                        <p class="text-ink dark:text-night-ink font-medium">Skema SM-IPB Skor UTBK dan SM-IPB Ujian Online (Tes Kemampuan Skolastik/HOTS 25 soal, 60 menit).</p>
+                        <p>Umumnya terbuka bagi lulusan SMA/MA/SMK atau sederajat 3 tahun terakhir yang sehat jasmani dan rohani, dengan pendaftaran sekitar Mei hingga Juli. Tanggal pasti dan syarat dokumen terbaru mengikuti pengumuman di <a href="https://admisi.ipb.ac.id" target="_blank" rel="noopener noreferrer" class="text-ipb dark:text-[#8FB0FF] underline underline-offset-4">admisi.ipb.ac.id</a>.</p>
+                    </div>
                 </div>
                 <div class="p-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <span class="font-mono text-xs text-ipb dark:text-[#8FB0FF]">Biaya Pendidikan (UKT)</span>
-                    <span class="sm:col-span-2 text-ink-muted dark:text-night-muted">[PERLU DIISI: tautan resmi penetapan UKT Sekolah Vokasi]</span>
+                    <div class="sm:col-span-2 text-ink-muted dark:text-night-muted leading-relaxed space-y-1.5">
+                        <p class="text-ink dark:text-night-ink font-medium">Jalur reguler (SNBP, SNBT, SM-IPB): referensi UKT Golongan I hingga VI berkisar Rp500.000 sampai Rp10.000.000 per semester.</p>
+                        <p>Khusus jalur Seleksi Mandiri dikenakan BPIF sekali di awal masuk (jalur SNBP dan SNBT tidak dikenakan BPIF). Rincian penetapan resmi per SK Rektor tersedia di portal <a href="https://admisi.ipb.ac.id" target="_blank" rel="noopener noreferrer" class="text-ipb dark:text-[#8FB0FF] underline underline-offset-4">admisi.ipb.ac.id</a>.</p>
+                    </div>
                 </div>
                 <div class="p-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <span class="font-mono text-xs text-ipb dark:text-[#8FB0FF]">Struktur Studi</span>
                     <span class="sm:col-span-2 text-ink dark:text-night-ink">Sarjana Terapan (D4), 8 semester ({{ $totalMatkul }} mata kuliah terdata di katalog)</span>
                 </div>
             </div>
+
+            <p class="text-xs text-ink-muted dark:text-night-muted leading-relaxed">
+                Catatan: Angka daya tampung, perkiraan jadwal, dan rentang UKT di atas merupakan ringkasan referensi penerimaan terbaru. Selalu rujuk pengumuman resmi tahun berjalan di portal Admisi IPB University sebelum mendaftar.
+            </p>
 
             <div class="flex flex-wrap gap-3 pt-2">
                 <x-button href="https://admisi.ipb.ac.id" variant="primary" target="_blank" rel="noopener noreferrer">

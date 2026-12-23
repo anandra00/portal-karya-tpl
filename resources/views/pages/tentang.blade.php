@@ -141,25 +141,48 @@
             </div>
         </div>
 
+        @php
+            $defaultVisi = 'Menjadi program studi terdepan dan unggul di Indonesia dalam melahirkan tenaga profesional bergelar Sarjana Terapan di bidang rekayasa perangkat lunak yang ikut mendorong penerapan teknologi pertanian, kelautan, dan biosains tropika hingga tahun 2030.';
+            $defaultMisi = [
+                'Pendidikan terapan' => 'Menyelenggarakan kuliah vokasi bermutu untuk mencetak lulusan terampil rekayasa perangkat lunak yang selaras dengan kebutuhan industri serta sektor pertanian secara luas.',
+                'Riset terapan' => 'Mengembangkan penelitian rekayasa perangkat lunak yang mengikuti perkembangan teknologi dan berkontribusi pada pertanian, kelautan, serta biosains tropika.',
+                'Pengabdian masyarakat' => 'Menyalurkan hasil pembelajaran dan riset terapan ke masyarakat luas.',
+            ];
+            $rawVisi = trim((string) ($profil->visi ?? ''));
+            $isOldDummyVisi = $rawVisi === '' || $rawVisi === 'Menjadi program studi unggul di bidang rekayasa perangkat lunak.';
+            $displayVisi = $isOldDummyVisi ? $defaultVisi : $rawVisi;
+
+            $rawMisi = trim((string) ($profil->misi ?? ''));
+            $isOldDummyMisi = $rawMisi === '' || $rawMisi === 'Menyelenggarakan pendidikan, penelitian, dan pengabdian di bidang rekayasa perangkat lunak yang relevan dengan kebutuhan industri.';
+        @endphp
+
         <div class="bg-white dark:bg-night-surface border border-rule dark:border-night-rule p-6 sm:p-8">
             <div role="tabpanel" id="panel-visi" aria-labelledby="tab-visi" x-show="tab === 'visi'">
-                <h3 class="font-sans font-semibold text-base text-ink dark:text-night-ink mb-3">Visi Program Studi</h3>
+                <h3 class="font-display font-bold text-base text-ink dark:text-night-ink mb-3">Visi Program Studi</h3>
                 <p class="text-base text-ink-muted dark:text-night-muted leading-relaxed max-w-3xl">
-                    {{ $profil->visi ?? '[PERLU DIISI: visi resmi program studi]' }}
+                    {{ $displayVisi }}
                 </p>
             </div>
 
             <div role="tabpanel" id="panel-misi" aria-labelledby="tab-misi" x-show="tab === 'misi'" x-cloak>
-                <h3 class="font-sans font-semibold text-base text-ink dark:text-night-ink mb-3">Misi Program Studi</h3>
-                <div class="editorial-body text-base text-ink-muted dark:text-night-muted max-w-3xl">
-                    {!! nl2br(e($profil->misi ?? '[PERLU DIISI: misi resmi program studi]')) !!}
-                </div>
+                <h3 class="font-display font-bold text-base text-ink dark:text-night-ink mb-3">Misi Program Studi</h3>
+                @if($isOldDummyMisi)
+                    <ul class="space-y-3 text-base text-ink-muted dark:text-night-muted leading-relaxed max-w-3xl list-disc list-inside">
+                        @foreach($defaultMisi as $label => $desc)
+                            <li><strong class="text-ink dark:text-night-ink">{{ $label }}:</strong> {{ $desc }}</li>
+                        @endforeach
+                    </ul>
+                @else
+                    <div class="editorial-body text-base text-ink-muted dark:text-night-muted max-w-3xl">
+                        {!! nl2br(e($rawMisi)) !!}
+                    </div>
+                @endif
             </div>
 
             <div role="tabpanel" id="panel-capaian" aria-labelledby="tab-capaian" x-show="tab === 'capaian'" x-cloak>
-                <h3 class="font-sans font-semibold text-base text-ink dark:text-night-ink mb-3">Capaian Pembelajaran</h3>
+                <h3 class="font-display font-bold text-base text-ink dark:text-night-ink mb-3">Capaian Pembelajaran</h3>
                 <div class="editorial-body text-base text-ink-muted dark:text-night-muted max-w-3xl">
-                    {!! nl2br(e($profil->capaian ?? '[PERLU DIISI: capaian pembelajaran lulusan resmi]')) !!}
+                    {!! nl2br(e($profil->capaian ?? 'Lulusan mampu merancang, membangun, menguji, dan mengelola sistem perangkat lunak terapan.')) !!}
                 </div>
             </div>
         </div>
