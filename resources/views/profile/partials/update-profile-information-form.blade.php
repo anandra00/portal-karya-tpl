@@ -27,9 +27,10 @@
 
         <div>
             <x-input-label for="email" value="Alamat Email" />
-            <x-text-input id="email" name="email" type="email" class="mt-1 block w-full bg-gray-100 dark:bg-gray-700/50 cursor-not-allowed text-gray-500 dark:text-gray-400" :value="old('email', $user->email)" required autocomplete="username" disabled />
-            <span class="text-xs text-gray-400 dark:text-gray-500 mt-1.5 block">
-                <i class="bi bi-info-circle mr-1"></i>Email akademik dikunci untuk menjaga keamanan hak akses unggah karya.
+            <x-text-input id="email" name="email" type="email" class="mt-1 block w-full bg-paper dark:bg-night-canvas cursor-not-allowed text-ink-muted dark:text-night-muted" :value="old('email', $user->email)" required autocomplete="username" disabled />
+            <span class="text-xs text-ink-muted dark:text-night-muted mt-1.5 flex items-center gap-1.5">
+                <x-icon name="info" class="w-3.5 h-3.5 shrink-0" />
+                <span>Email akademik dikunci untuk menjaga keamanan hak akses unggah karya.</span>
             </span>
             <x-input-error class="mt-2" :messages="$errors->get('email')" />
 
@@ -38,7 +39,7 @@
                     <p class="text-sm mt-2 text-gray-800 dark:text-gray-200">
                         Alamat email Anda belum terverifikasi.
 
-                        <button form="send-verification" class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800">
+                        <button form="send-verification" class="underline text-sm text-ipb hover:text-ipb-hover rounded-[2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ipb">
                             Klik di sini untuk mengirim ulang email verifikasi.
                         </button>
                     </p>

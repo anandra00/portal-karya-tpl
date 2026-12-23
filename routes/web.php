@@ -30,9 +30,16 @@ use Modules\Core\Http\Controllers\admin\KontakController;
 // ============================================
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/tentang', [ProfilProdiController::class, 'showUser'])->name('tentang');
-Route::get('/dosen', [HomeController::class, 'dosen'])->name('homepage.dosen'); 
+Route::redirect('/profil', '/tentang', 301);
+Route::get('/dosen', [HomeController::class, 'dosen'])->name('homepage.dosen');
 Route::get('/matakuliah', [MataKuliahController::class, 'indexUser'])->name('matakuliah.user');
+Route::redirect('/kurikulum', '/matakuliah', 301);
 Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
+Route::get('/agenda', [HomeController::class, 'agenda'])->name('agenda');
+Route::get('/dokumen', [HomeController::class, 'dokumen'])->name('dokumen');
+Route::get('/pendaftaran', [HomeController::class, 'pendaftaran'])->name('pendaftaran');
+Route::get('/kontak', [HomeController::class, 'kontak'])->name('kontak');
+Route::post('/kontak', [HomeController::class, 'submitKontak'])->middleware('throttle:5,1')->name('kontak.submit');
 
 // Berita & Karya (Public)
 Route::get('/berita', [BeritaUserController::class, 'index'])->name('berita.user');
@@ -95,13 +102,10 @@ Route::middleware(['auth', 'role:admin,superadmin', 'throttle:admin'])->prefix('
     // Mail Testing (Admin only - Local environment only)
     if (app()->isLocal()) {
         Route::get('/mail/send', function () {
-            $data = [
-                'subject' => 'Testing Kirim Email',
-                'title' => 'Testing Kirim Email',
-                'body' => 'Ini adalah email uji coba dari Portal Prodi TPL.'
-            ];
-            Mail::to('email_tujuan@gmail.com')->send(new SendEmail($data));
-            return 'Email berhasil dikirim!';
+            Mail::to('email_tujuan@gmail.com')->send(
+                new SendEmail(url('/'), 'Admin Lokal', 60, 'Uji Coba Email Portal TRPL SV IPB')
+            );
+            return 'Email uji coba berhasil diproses melalui mailer: ' . config('mail.default');
         });
     }
 

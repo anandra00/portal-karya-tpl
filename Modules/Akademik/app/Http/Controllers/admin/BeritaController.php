@@ -42,6 +42,7 @@ class BeritaController extends Controller
         }
 
         Berita::create($validated);
+        \Illuminate\Support\Facades\Cache::forget('home_stats');
 
         return redirect()->route('admin.berita.index')->with('success', 'Berita berhasil ditambahkan!');
     }
@@ -77,6 +78,7 @@ class BeritaController extends Controller
         }
 
         $berita->update($validated);
+        \Illuminate\Support\Facades\Cache::forget('home_stats');
 
         return redirect()->route('admin.berita.index')->with('success', 'Berita berhasil diupdate!');
     }
@@ -85,6 +87,7 @@ class BeritaController extends Controller
     {
         $berita = Berita::findOrFail($id);
         $berita->delete();
+        \Illuminate\Support\Facades\Cache::forget('home_stats');
 
         return redirect()->route('admin.berita.index')->with('success', 'Berita berhasil dipindahkan ke Sampah!');
     }

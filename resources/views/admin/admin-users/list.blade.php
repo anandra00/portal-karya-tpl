@@ -9,7 +9,7 @@
         <p class="page-subtitle">Kelola akun administrator Portal TPL</p>
     </div>
     <a href="{{ route('admin.create') }}" class="btn btn-primary">
-        <i data-feather="user-plus"></i> Tambah Admin
+        <x-icon name="plus" style="width: 16px; height: 16px;" /> Tambah Admin
     </a>
 </div>
 
@@ -39,15 +39,15 @@
                         <td style="padding: 1rem; color: var(--text-muted);">{{ $admin->email }}</td>
                         <td style="padding: 1rem; text-align: right;">
                             @if($admin->id !== Auth::id())
-                                <form action="{{ route('admin.delete', $admin->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus admin ini?');" style="margin: 0;">
+                                <form action="{{ route('admin.delete', $admin->id) }}" method="POST" class="delete-form" data-name="Akun admin {{ $admin->name }}" style="margin: 0;">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-danger" style="padding: 0.4rem 1rem; font-size: 0.85rem;">
-                                        <i data-feather="trash-2"></i> Hapus
+                                    <button type="submit" class="btn btn-danger" style="padding: 0.45rem 1rem; font-size: 0.85rem;">
+                                        <x-icon name="trash" style="width: 14px; height: 14px;" /> Hapus
                                     </button>
                                 </form>
                             @else
-                                <span class="badge badge-success" style="background: rgba(16, 185, 129, 0.1); color: var(--success); padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600;">Anda</span>
+                                <span style="display: inline-flex; align-items: center; background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; padding: 0.3rem 0.75rem; border-radius: 2px; font-size: 0.8rem; font-weight: 600;">Anda</span>
                             @endif
                         </td>
                     </tr>

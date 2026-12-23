@@ -1,75 +1,46 @@
-{{-- resources/views/emails/password_reset.blade.php --}}
-@props(['name' => '', 'url' => '', 'token' => '', 'expires' => 60])
-
 <!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Reset Password - {{ config('app.name') }}</title>
+  <title>Atur Ulang Kata Sandi - Portal TRPL SV IPB</title>
   <style>
-    /* Simple, email-safe styles */
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; padding:0; background:#f4f6f8; color:#333; }
-    .container { max-width:600px; margin:28px auto; background:#ffffff; border-radius:8px; padding:24px; box-shadow:0 2px 6px rgba(0,0,0,0.05); }
-    .header { text-align:center; padding-bottom:8px; }
-    .brand { font-size:20px; font-weight:700; color:#111; text-decoration:none; }
-    .lead { margin:16px 0; font-size:16px; line-height:1.5; }
-    .btn { display:inline-block; padding:12px 20px; border-radius:6px; text-decoration:none; font-weight:600; }
-    .btn-primary { background:#2563eb; color:#fff; }
-    .muted { color:#6b7280; font-size:13px; }
-    .footer { margin-top:20px; font-size:12px; color:#6b7280; text-align:center; }
-    @media (max-width: 420px) {
-      .container { margin:12px; padding:16px; }
-    }
+    body { font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin:0; padding:0; background:#F6F5F0; color:#101B36; }
+    .container { max-width:600px; margin:28px auto; background:#FFFFFF; border:1px solid #DCDAD1; border-radius:2px; padding:28px; }
+    .header { padding-bottom:16px; border-bottom:2px solid #101B36; margin-bottom:20px; }
+    .brand { font-size:18px; font-weight:700; color:#101B36; text-decoration:none; }
+    .lead { margin:14px 0; font-size:15px; line-height:1.6; color:#101B36; }
+    .btn { display:inline-block; padding:12px 22px; border-radius:2px; text-decoration:none; font-weight:600; background:#1E3A8A; color:#FFFFFF; }
+    .muted { color:#4B5565; font-size:13px; line-height:1.5; word-break:break-all; }
+    .footer { margin-top:24px; padding-top:16px; border-top:1px solid #DCDAD1; font-size:12px; color:#4B5565; }
   </style>
 </head>
 <body>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f8; width:100%;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F5F0; width:100%;">
     <tr>
-      <td align="center">
-        <div class="container" role="article" aria-roledescription="email">
+      <td align="center" style="padding:16px;">
+        <div class="container">
           <div class="header">
-            <a href="{{ route('home') }}" class="brand">{{ config('app.name') }}</a>
+            <a href="{{ route('home') }}" class="brand">Portal TRPL Sekolah Vokasi IPB</a>
           </div>
-
-          <p class="lead">Halo {{ $name }},</p>
-
+          <p class="lead">Halo {{ $name ?? 'Pengguna' }},</p>
           <p class="lead">
-            Kami menerima permintaan untuk mereset kata sandi akun Anda. Klik tombol di bawah untuk membuat kata sandi baru. Tautan ini akan kedaluwarsa dalam <strong>{{ $expires }} menit</strong>.
+            Kami menerima permintaan untuk mengatur ulang kata sandi akun Anda. Tautan berikut hanya dapat dipakai satu kali dan berlaku selama <strong>{{ $expires ?? 60 }} menit</strong>.
           </p>
-
-          <p style="text-align:center; margin:22px 0;">
-            <a href="{{ $resetLink }}" class="btn btn-primary">Reset Kata Sandi</a>
+          <p style="margin:24px 0;">
+            <a href="{{ $resetLink }}" class="btn">Atur Ulang Kata Sandi</a>
           </p>
-
           <p class="muted">
-            Jika tombol di atas tidak berfungsi, salin dan tempel URL ini ke browser Anda:
-            <br>
-            <a href="{{ $resetLink }}">{{ $resetLink }}</a>
+            Jika tombol di atas tidak berfungsi, salin tautan berikut ke peramban Anda:<br>
+            <a href="{{ $resetLink }}" style="color:#1E3A8A;">{{ $resetLink }}</a>
           </p>
-
-          <hr style="border:none; border-top:1px solid #eef2f7; margin:20px 0;">
-
           <p class="muted">
-            Jika Anda tidak meminta pengubahan kata sandi, abaikan email ini. Tidak akan ada perubahan pada akun Anda.
+            Abaikan email ini jika Anda tidak pernah meminta pengaturan ulang kata sandi.
           </p>
-
           <div class="footer">
-            &mdash; Tim {{ config('app.name') }}<br>
-            {{ config('app.name') }} • {{ url('/') }}
+            Tim Pengelola Portal TRPL, Sekolah Vokasi IPB University<br>
+            {{ url('/') }}
           </div>
-        </div>
-
-        {{-- Plain-text fallback for mail clients that prefer text --}}
-        <div style="display:none; font-size:1px; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden;">
-          Halo {{ $name ?: 'Pengguna' }},
-
-          Kami menerima permintaan untuk mereset kata sandi akun Anda.
-          Buka URL berikut untuk membuat kata sandi baru (tautan berlaku {{ $expires }} menit):
-          {{ $url }}
-
-          Jika Anda tidak meminta ini, abaikan pesan ini.
-          — Tim {{ config('app.name') }}
         </div>
       </td>
     </tr>

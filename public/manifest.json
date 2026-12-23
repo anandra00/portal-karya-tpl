@@ -1,11 +1,11 @@
 {
     "name": "Portal TRPL SV IPB",
     "short_name": "TRPL IPB",
-    "description": "Portal Resmi Program Studi Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi, IPB University.",
+    "description": "Portal Program Studi Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi IPB University.",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#ffffff",
-    "theme_color": "#4F46E5",
+    "background_color": "#FFFFFF",
+    "theme_color": "#101820",
     "orientation": "portrait",
     "icons": [
         {

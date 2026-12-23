@@ -3,9 +3,11 @@
 namespace Modules\Core\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
-use Modules\Core\Models\ProfilProdi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Modules\Core\Models\ProfilProdi;
 
 class ProfilProdiController extends Controller
 {
@@ -18,70 +20,63 @@ class ProfilProdiController extends Controller
     public function edit(string $type)
     {
         $profil = ProfilProdi::first();
+        if (!$profil) {
+            abort(404, 'Data profil program studi belum tersedia.');
+        }
         return view('admin.info-prodi.edit', compact('profil', 'type'));
     }
 
     public function editWithType($kodeProdi, $type)
     {
         $profil = ProfilProdi::where('kode_prodi', $kodeProdi)->first();
-
         if (!$profil) {
-            abort(404, 'Data tidak ditemukan');
+            abort(404, 'Data profil tidak ditemukan.');
         }
-        return view('admin.info-prodi.edit', [
-            'profil' => $profil,
-            'type' => $type,
-        ]);
+        return view('admin.info-prodi.edit', compact('profil', 'type'));
     }
-
 
     public function update(Request $request, $kodeProdi)
     {
         $validated = $request->validate([
-            'visi'      => 'nullable|string',
-            'misi'      => 'nullable|string',
-            'capaian'   => 'nullable|string',
-            'video'     => 'nullable|file|mimes:mp4,webm,avi,mov|max:51200',
+            'visi' => 'nullable|string',
+            'misi' => 'nullable|string',
+            'capaian' => 'nullable|string',
+            'video' => 'nullable|file|mimetypes:video/mp4,video/webm|max:51200',
         ]);
 
-        // Ambil profil berdasarkan kode_prodi
         $profil = ProfilProdi::where('kode_prodi', $kodeProdi)->first();
-
         if (!$profil) {
             return back()->with('error', 'Data profil tidak ditemukan.');
         }
 
-        // Handle upload video
         if ($request->hasFile('video')) {
-
-            // Hapus video lama
-            if ($profil->video && file_exists(public_path('uploads/video/' . $profil->video))) {
-                unlink(public_path('uploads/video/' . $profil->video));
+            if ($profil->video) {
+                Storage::disk('public')->delete('video/' . basename($profil->video));
             }
 
-            // Sanitize nama file untuk mencegah path traversal
-            $originalName = pathinfo($request->video->getClientOriginalName(), PATHINFO_FILENAME);
-            $extension = $request->video->getClientOriginalExtension();
-            $videoName = time() . '_' . \Illuminate\Support\Str::slug($originalName) . '.' . $extension;
-            $request->video->move(public_path('uploads/video'), $videoName);
-
+            $file = $request->file('video');
+            $safeExt = $file->extension() === 'webm' ? 'webm' : 'mp4';
+            $videoName = time() . '_' . Str::random(10) . '.' . $safeExt;
+            $file->storeAs('video', $videoName, 'public');
             $validated['video'] = $videoName;
         }
 
-        // Update profil
         $profil->update($validated);
-
-        \Illuminate\Support\Facades\Cache::forget('profil_prodi');
+        Cache::forget('profil_prodi');
 
         return redirect()->route('info-prodi.index')
-                        ->with('success', 'Profil prodi berhasil diperbarui!');
-    }   
-    // HALAMAN USER
+            ->with('success', 'Profil program studi berhasil diperbarui.');
+    }
+
     public function showUser()
     {
-        $profil = \Illuminate\Support\Facades\Cache::remember('profil_prodi', 3600, function () {
+        $profil = Cache::remember('profil_prodi', 3600, function () {
             return ProfilProdi::first();
         });
-        return view('pages.tentang', compact('profil'));
+
+        $defaultVideoPath = public_path('videos/TEKNOLOGI REKAYASA PERANGKAT LUNAK - Video Profil 2025 (1).mp4');
+        $hasDefaultVideo = is_file($defaultVideoPath);
+
+        return view('pages.tentang', compact('profil', 'hasDefaultVideo'));
     }
 }

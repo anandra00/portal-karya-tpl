@@ -1,124 +1,88 @@
 @extends('layouts.app')
 
-@section('title', 'Berita & Kegiatan - Portal Karya TRPL')
+@section('title', 'Berita & Kegiatan - TRPL SV IPB')
 
 @section('hero')
-@include('partials.hero', [
-    'title' => 'Berita & Kegiatan',
-    'subtitle' => 'Informasi terbaru seputar Program Studi Teknologi Rekayasa Perangkat Lunak'
-])
+<x-page-header
+    title="Berita & Kegiatan"
+    subtitle="Arsip kabar terbaru, prestasi, dan kegiatan Program Studi TRPL Sekolah Vokasi IPB."
+    :code="sprintf('%02d ARTIKEL', $berita->total())" />
 @endsection
 
 @section('content')
-<main class="py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-300 min-h-screen">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Search & Filter Bar -->
-        <div class="mb-12" x-data="{ search: '' }">
-            <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 sm:p-6 shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col md:flex-row gap-4 items-center justify-between">
-                <div class="relative w-full md:w-96">
-                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="bi bi-search text-gray-400"></i>
-                    </span>
-                    <input type="text" 
-                           placeholder="Cari berita..." 
-                           class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50 text-gray-955 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm"
-                           id="news-search-input">
-                </div>
-                <div class="flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
-                    <i class="bi bi-info-circle"></i>
-                    <span>Menampilkan {{ $berita->count() }} berita/kegiatan</span>
-                </div>
-            </div>
+<div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 md:py-16">
+    <form action="{{ route('berita.user') }}" method="GET" class="flex flex-col sm:flex-row gap-3 pb-8 border-b border-rule dark:border-night-rule">
+        <div class="relative flex-1 max-w-lg">
+            <label for="news-search" class="sr-only">Cari berita</label>
+            <x-icon name="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted dark:text-night-muted pointer-events-none" />
+            <input id="news-search"
+                   type="search"
+                   name="search"
+                   value="{{ $search }}"
+                   placeholder="Cari judul atau isi berita..."
+                   class="w-full min-h-[44px] pl-10 pr-4 bg-white dark:bg-night-surface border border-rule dark:border-night-rule rounded-sm text-sm text-ink dark:text-night-ink focus:border-ipb focus:ring-ipb">
         </div>
+        <button type="submit" class="min-h-[44px] px-5 bg-ink text-white dark:bg-night-ink dark:text-ink text-sm font-semibold rounded-sm hover:opacity-90">
+            Cari Berita
+        </button>
+        @if($search !== '')
+            <a href="{{ route('berita.user') }}" class="min-h-[44px] px-4 inline-flex items-center justify-center border border-rule dark:border-night-rule bg-white dark:bg-night-surface text-sm text-ink-muted hover:text-ink rounded-sm">Reset</a>
+        @endif
+    </form>
 
-        @if($berita->isEmpty())
-            <div class="text-center py-20 bg-white dark:bg-gray-800 rounded-3xl border border-dashed border-gray-200 dark:border-gray-700">
-                <div class="w-16 h-16 bg-indigo-50 dark:bg-indigo-950/40 rounded-full flex items-center justify-center mx-auto text-indigo-600 dark:text-indigo-400 mb-4">
-                    <i class="bi bi-newspaper text-2xl"></i>
-                </div>
-                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1">Belum ada berita</h3>
-                <p class="text-sm text-gray-500 dark:text-gray-400">Silakan kembali lagi nanti untuk informasi terbaru.</p>
-            </div>
-        @else
-            <!-- News Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="news-grid">
-                @foreach ($berita as $item)
-                    <div class="bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100 dark:border-gray-700/50 flex flex-col group news-card" data-title="{{ strtolower($item->judul) }}">
-                        <!-- Image Container -->
-                        <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-gray-700" x-data="{ loaded: false }" x-init="if ($refs.img && $refs.img.complete) loaded = true">
-                            <img x-ref="img" 
-                                 src="{{ asset('storage/' . $item->gambar) }}" 
-                                 alt="{{ $item->judul }}"
-                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                 loading="lazy"
-                                 @load="loaded = true"
-                                 :class="loaded ? 'opacity-100' : 'opacity-0'">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-                        </div>
+    @if($berita->isEmpty())
+        <div class="mt-8">
+            <x-empty-state
+                title="Tidak ada berita ditemukan"
+                :description="$search !== '' ? 'Tidak ada artikel yang cocok dengan kata kunci tersebut.' : 'Belum ada berita yang diterbitkan saat ini.'"
+                icon="book"
+                :actionHref="$search !== '' ? route('berita.user') : null"
+                :actionLabel="$search !== '' ? 'Lihat Semua Berita' : null" />
+        </div>
+    @else
+        <div class="divide-y divide-rule dark:divide-night-rule border-b border-rule dark:border-night-rule">
+            @foreach($berita as $item)
+                @php
+                    $tgl = $item->tanggal_publikasi ?? $item->created_at;
+                    $hasImg = $item->gambar && \Illuminate\Support\Facades\Storage::disk('public')->exists($item->gambar);
+                @endphp
+                <article class="py-7 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-start group">
+                    <div class="md:col-span-2 font-mono text-xs text-ink-muted dark:text-night-muted tabular pt-1">
+                        {{ $tgl ? \Carbon\Carbon::parse($tgl)->translatedFormat('d F Y') : '-' }}
+                    </div>
 
-                        <!-- Content -->
-                        <div class="p-6 sm:p-8 flex flex-col flex-grow">
-                            <!-- Meta Info -->
-                            <div class="flex items-center text-xs font-semibold text-gray-400 dark:text-gray-500 mb-3 gap-3">
-                                <span class="flex items-center">
-                                    <i class="bi bi-calendar-event mr-1.5 text-indigo-500"></i>
-                                    {{ \Carbon\Carbon::parse($item->tanggal_publikasi ?? $item->created_at)->translatedFormat('d F Y') }}
-                                </span>
-                            </div>
-
-                            <!-- Title -->
-                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-2 leading-snug">
-                                <a href="{{ route('berita.show', $item->id) }}">
-                                    {{ $item->judul }}
-                                </a>
-                            </h3>
-
-                            <!-- Excerpt -->
-                            <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                                {{ $item->excerpt }}
-                            </p>
-
-                            <!-- Read More Link -->
-                            <div class="mt-auto pt-4 border-t border-gray-100 dark:border-gray-700/50 flex items-center justify-between">
-                                <span class="text-xs font-semibold text-gray-400 dark:text-gray-500 flex items-center">
-                                    <i class="bi bi-person mr-1.5"></i> Admin Portal
-                                </span>
-                                <a href="{{ route('berita.show', $item->id) }}" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 flex items-center gap-1 group/link">
-                                    Selengkapnya 
-                                    <i class="bi bi-arrow-right group-hover/link:translate-x-1 transition-transform"></i>
-                                </a>
-                            </div>
+                    <div class="md:col-span-7">
+                        <h2 class="font-serif font-bold text-xl sm:text-2xl text-ink dark:text-night-ink leading-snug">
+                            <a href="{{ route('berita.show', $item->id) }}" class="group-hover:text-ipb dark:group-hover:text-[#8FB0FF]">
+                                {{ $item->judul }}
+                            </a>
+                        </h2>
+                        <p class="text-sm text-ink-muted dark:text-night-muted mt-2.5 leading-relaxed">
+                            {{ $item->excerpt }}
+                        </p>
+                        <div class="mt-3 flex items-center gap-4 text-xs">
+                            <span class="font-mono text-ink-muted dark:text-night-muted">Oleh {{ $item->user->name ?? 'Redaksi TRPL' }}</span>
+                            <a href="{{ route('berita.show', $item->id) }}" class="inline-flex items-center gap-1 font-semibold text-ipb dark:text-[#8FB0FF] hover:underline underline-offset-4">
+                                <span>Baca selengkapnya</span>
+                                <x-icon name="arrow-right" class="w-3.5 h-3.5" />
+                            </a>
                         </div>
                     </div>
-                @endforeach
-            </div>
-        @endif
 
-    </div>
-</main>
+                    <div class="md:col-span-3">
+                        @if($hasImg)
+                            <a href="{{ route('berita.show', $item->id) }}" class="block aspect-[16/10] overflow-hidden border border-rule dark:border-night-rule bg-paper dark:bg-night-canvas">
+                                <img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->judul }}" class="w-full h-full object-cover" loading="lazy">
+                            </a>
+                        @endif
+                    </div>
+                </article>
+            @endforeach
+        </div>
 
-@push('scripts')
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const searchInput = document.getElementById('news-search-input');
-        const cards = document.querySelectorAll('.news-card');
-
-        if (searchInput) {
-            searchInput.addEventListener('input', function(e) {
-                const query = e.target.value.toLowerCase().trim();
-                
-                cards.forEach(card => {
-                    const title = card.getAttribute('data-title');
-                    if (title.includes(query)) {
-                        card.style.display = 'flex';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-        }
-    });
-</script>
-@endpush
+        <div class="mt-10">
+            {{ $berita->links() }}
+        </div>
+    @endif
+</div>
 @endsection

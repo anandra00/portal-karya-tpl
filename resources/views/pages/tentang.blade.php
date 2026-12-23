@@ -1,199 +1,160 @@
 @extends('layouts.app')
 
-@section('title', 'Tentang TPL Sekolah Vokasi IPB University')
-
-
+@section('title', 'Profil Program Studi - TRPL SV IPB')
 
 @section('hero')
-@include('partials.hero', [
-    'title' => 'Tentang Program Studi',
-    'subtitle' => 'Teknologi Rekayasa Perangkat Lunak Sekolah Vokasi IPB University'
-])
+<x-page-header
+    title="Profil Program Studi"
+    subtitle="Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi IPB University."
+    code="D4 · SV IPB" />
 @endsection
 
 @section('content')
-<main class="py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+<div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 md:py-16 space-y-16">
 
-    {{-- ======================== SAMBUTAN / PROFIL SINGKAT ======================== --}}
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 fade-in-up">
-        <div class="bg-gradient-to-br from-indigo-900 via-indigo-800 to-blue-900 rounded-3xl shadow-2xl overflow-hidden relative">
-            <!-- Decorative circles -->
-            <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-white opacity-5 rounded-full blur-3xl animate-blob"></div>
-            <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-72 h-72 bg-blue-400 opacity-10 rounded-full blur-2xl animate-blob animation-delay-2000"></div>
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-r from-indigo-500/5 to-purple-500/5 rounded-full blur-3xl animate-pulse"></div>
-            
-            <div class="p-10 md:p-14 relative z-10 flex flex-col md:flex-row items-center gap-10">
-                <div class="w-full md:w-1/3 flex justify-center">
-                    <div class="w-48 h-48 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 shadow-[0_0_40px_rgba(255,255,255,0.1)] hover:scale-105 transition-transform duration-300 animate-float-slow">
-                        <i class="bi bi-laptop text-7xl text-white"></i>
+    {{-- Ringkasan & Foto Bersih --}}
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-6 space-y-5">
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink dark:text-night-ink">Gambaran Singkat</h2>
+            <p class="text-base text-ink-muted dark:text-night-muted leading-relaxed">
+                {{ $profil->deskripsi ?? 'Program Studi Sarjana Terapan (D4) Teknologi Rekayasa Perangkat Lunak di Sekolah Vokasi IPB University berfokus pada praktik pengembangan perangkat lunak dari analisis kebutuhan hingga pengujian dan pemeliharaan.' }}
+            </p>
+            <div class="border border-rule dark:border-night-rule bg-white dark:bg-night-surface divide-y divide-rule dark:divide-night-rule text-sm">
+                <div class="px-4 py-3 grid grid-cols-3 gap-4">
+                    <span class="font-mono text-xs text-ink-muted dark:text-night-muted">Jenjang</span>
+                    <span class="col-span-2 font-medium text-ink dark:text-night-ink">Sarjana Terapan (D4), 8 Semester</span>
+                </div>
+                <div class="px-4 py-3 grid grid-cols-3 gap-4">
+                    <span class="font-mono text-xs text-ink-muted dark:text-night-muted">Status Akreditasi</span>
+                    <span class="col-span-2 font-medium text-ink dark:text-night-ink">[PERLU DIISI: peringkat, nomor SK, dan masa berlaku]</span>
+                </div>
+                <div class="px-4 py-3 grid grid-cols-3 gap-4">
+                    <span class="font-mono text-xs text-ink-muted dark:text-night-muted">Kampus</span>
+                    <span class="col-span-2 font-medium text-ink dark:text-night-ink">Sekolah Vokasi IPB, Bogor &amp; Sukabumi</span>
+                </div>
+                <div class="px-4 py-3 grid grid-cols-3 gap-4">
+                    <span class="font-mono text-xs text-ink-muted dark:text-night-muted">Laboratorium</span>
+                    <span class="col-span-2 font-medium text-ink dark:text-night-ink">[PERLU DIISI: daftar nama laboratorium dan fasilitas]</span>
+                </div>
+                <div class="px-4 py-3 grid grid-cols-3 gap-4">
+                    <span class="font-mono text-xs text-ink-muted dark:text-night-muted">Mitra Industri</span>
+                    <span class="col-span-2 font-medium text-ink dark:text-night-ink">[PERLU DIISI: daftar mitra resmi DUDI]</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+            <figure class="border border-rule dark:border-night-rule bg-white dark:bg-night-surface">
+                <img src="{{ asset('images/hero-trpl.webp') }}"
+                     alt="Mahasiswa Program Studi Teknologi Rekayasa Perangkat Lunak di koridor kampus Sekolah Vokasi IPB"
+                     class="w-full h-auto aspect-[16/10] object-cover object-top">
+                <figcaption class="px-4 py-2.5 text-xs font-mono text-ink-muted dark:text-night-muted border-t border-rule dark:border-night-rule">
+                    Dokumentasi mahasiswa TRPL Sekolah Vokasi IPB University
+                </figcaption>
+            </figure>
+
+            @if(!empty($profil->video) || !empty($hasDefaultVideo))
+                @php
+                    $videoSrc = null;
+                    if (!empty($profil->video) && \Illuminate\Support\Facades\Storage::disk('public')->exists('video/' . basename($profil->video))) {
+                        $videoSrc = asset('storage/video/' . basename($profil->video));
+                    } elseif (!empty($hasDefaultVideo)) {
+                        $videoSrc = asset('videos/TEKNOLOGI REKAYASA PERANGKAT LUNAK - Video Profil 2025 (1).mp4');
+                    }
+                @endphp
+                @if($videoSrc)
+                    <div class="border border-rule dark:border-night-rule bg-white dark:bg-night-surface">
+                        <div class="px-4 py-2.5 border-b border-rule dark:border-night-rule flex items-center justify-between text-xs font-mono text-ink-muted dark:text-night-muted">
+                            <span>Video Profil 2025</span>
+                            <span>MP4</span>
+                        </div>
+                        <video controls preload="none" poster="{{ asset('images/gunung-gede.webp') }}" class="w-full aspect-video bg-ink">
+                            <source src="{{ $videoSrc }}" type="video/mp4">
+                            Peramban Anda tidak mendukung pemutaran video HTML5.
+                        </video>
                     </div>
-                </div>
-                <div class="w-full md:w-2/3 text-center md:text-left">
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 leading-tight">Mencetak Talenta Digital Masa Depan</h2>
-                    <p class="text-indigo-100 text-lg leading-relaxed mb-6">
-                        Program Studi Teknologi Rekayasa Perangkat Lunak (TRPL) Sekolah Vokasi IPB didedikasikan untuk menghasilkan lulusan yang tidak hanya menguasai teori, tetapi sangat mahir dalam praktik pengembangan perangkat lunak sesuai standar industri terkemuka.
-                    </p>
-                    <div class="inline-flex items-center gap-2 text-white font-medium bg-white/10 px-5 py-2.5 rounded-full backdrop-blur-sm border border-white/10 shadow-sm shimmer">
-                        <i class="bi bi-check-circle-fill text-green-400"></i> Terakreditasi Unggul
-                    </div>
-                </div>
+                @endif
+            @endif
+        </div>
+    </section>
+
+    {{-- Visi, Misi, Capaian (Tab Aksesibel) --}}
+    <section x-data="{ tab: 'visi' }" class="pt-4 border-t border-rule dark:border-night-rule">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink dark:text-night-ink">Visi, Misi &amp; Capaian</h2>
+            <div role="tablist" aria-label="Pilih informasi profil prodi" class="flex flex-wrap gap-1 border border-rule dark:border-night-rule bg-white dark:bg-night-surface p-1">
+                @foreach(['visi' => 'Visi', 'misi' => 'Misi', 'capaian' => 'Capaian'] as $key => $label)
+                    <button type="button"
+                            role="tab"
+                            id="tab-{{ $key }}"
+                            aria-controls="panel-{{ $key }}"
+                            :aria-selected="(tab === '{{ $key }}').toString()"
+                            @click="tab = '{{ $key }}'"
+                            :class="tab === '{{ $key }}' ? 'bg-ink text-white dark:bg-night-ink dark:text-ink' : 'text-ink-muted dark:text-night-muted hover:text-ink dark:hover:text-night-ink'"
+                            class="px-5 min-h-[40px] text-sm font-semibold rounded-sm transition-colors">
+                        {{ $label }}
+                    </button>
+                @endforeach
             </div>
         </div>
-    </div>
 
-    {{-- ======================== VISI, MISI, CAPAIAN — Tab Style ======================== --}}
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-20" x-data="{ activeTab: 'visi' }">
-        <div class="text-center mb-10 fade-in-up">
-            <span class="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest bg-indigo-50 dark:bg-indigo-950/40 px-4 py-1.5 rounded-full border border-indigo-100 dark:border-indigo-900/30 mb-4">
-                <i class="bi bi-stars"></i>
-                Identitas Prodi
-            </span>
-            <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">Visi, Misi & Capaian</h2>
-            <div class="w-16 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full mx-auto mt-4"></div>
-        </div>
-
-        {{-- Tab Navigation --}}
-        <div class="flex justify-center gap-2 mb-8 fade-in-up">
-            @foreach(['visi' => 'Visi', 'misi' => 'Misi', 'capaian' => 'Capaian'] as $key => $label)
-            <button @click="activeTab = '{{ $key }}'" 
-                    :class="activeTab === '{{ $key }}' ? 'bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-lg shadow-indigo-600/20' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400'"
-                    class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 transform hover:scale-105 active:scale-95">
-                {{ $label }}
-            </button>
-            @endforeach
-        </div>
-
-        {{-- Tab Content --}}
-        <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden fade-in-up glow-ring">
-            <div class="p-8 md:p-10" x-show="activeTab === 'visi'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 bg-indigo-100 dark:bg-indigo-900/40 rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400">
-                        <i class="bi bi-eye-fill text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">Visi Program Studi</h3>
-                </div>
-                <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed font-medium">{{ $profil->visi ?? 'Belum ada data visi.' }}</p>
-            </div>
-            <div class="p-8 md:p-10" x-show="activeTab === 'misi'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-cloak>
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/40 rounded-xl flex items-center justify-center text-emerald-600 dark:text-emerald-400">
-                        <i class="bi bi-flag-fill text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">Misi Program Studi</h3>
-                </div>
-                <div class="prose prose-lg dark:prose-invert max-w-none text-gray-700 dark:text-gray-300">
-                    {!! nl2br(e($profil->misi ?? 'Belum ada data misi.')) !!}
-                </div>
-            </div>
-            <div class="p-8 md:p-10" x-show="activeTab === 'capaian'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-cloak>
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 bg-amber-100 dark:bg-amber-900/40 rounded-xl flex items-center justify-center text-amber-600 dark:text-amber-400">
-                        <i class="bi bi-trophy-fill text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">Capaian Program Studi</h3>
-                </div>
-                <div class="prose prose-lg dark:prose-invert max-w-none text-gray-700 dark:text-gray-300">
-                    {!! nl2br(e($profil->capaian ?? 'Belum ada data capaian.')) !!}
-                </div>
-            </div>
-        </div>
-    </div>
-
-    {{-- ======================== FASILITAS & KEUNGGULAN ======================== --}}
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pb-20">
-        <div class="text-center mb-16 fade-in-up">
-            <span class="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest bg-indigo-50 dark:bg-indigo-950/40 px-4 py-1.5 rounded-full border border-indigo-100 dark:border-indigo-900/30 mb-4">
-                <i class="bi bi-building-gear"></i>
-                Infrastruktur
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4">Fasilitas & Ekosistem Pembelajaran</h2>
-            <div class="w-24 h-1.5 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full mx-auto mb-6"></div>
-            <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Program Studi TRPL dilengkapi dengan lingkungan akademis yang sangat berorientasi pada praktik dan standar industri teknologi terkini.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            @php
-                $facilities = [
-                    ['icon' => 'bi-pc-display', 'title' => 'Laboratorium Komputer', 'desc' => 'Tersedia laboratorium dengan perangkat modern yang mumpuni untuk pengembangan web, mobile, serta analisis data besar. Praktikum dijamin lancar.', 'color' => 'indigo', 'gradient' => 'from-indigo-500 to-blue-500'],
-                    ['icon' => 'bi-people', 'title' => 'Kolaborasi DUDI', 'desc' => 'Pembelajaran tidak sekadar teori, namun langsung berkolaborasi dengan Dunia Usaha dan Dunia Industri (DUDI) melalui dosen praktisi berpengalaman.', 'color' => 'emerald', 'gradient' => 'from-emerald-500 to-teal-500'],
-                    ['icon' => 'bi-building', 'title' => 'Ekosistem Vokasi IPB', 'desc' => 'Tergabung dalam Sekolah Vokasi IPB, mahasiswa bebas mengakses fasilitas penunjang seperti perpustakaan pusat, dan UKM untuk soft-skill.', 'color' => 'amber', 'gradient' => 'from-amber-500 to-orange-500'],
-                ];
-            @endphp
-
-            @foreach ($facilities as $f)
-            <div class="group bg-white dark:bg-gray-800 rounded-2xl p-8 text-center shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 dark:border-gray-700 fade-in-up relative overflow-hidden glow-ring">
-                <div class="absolute -right-8 -top-8 w-32 h-32 bg-gradient-to-br {{ $f['gradient'] }} rounded-full opacity-[0.06] group-hover:opacity-[0.12] group-hover:scale-125 transition-all duration-500"></div>
-                <div class="w-16 h-16 mx-auto bg-{{ $f['color'] }}-100 dark:bg-{{ $f['color'] }}-900/30 text-{{ $f['color'] }}-600 dark:text-{{ $f['color'] }}-400 rounded-2xl flex items-center justify-center mb-6 relative z-10 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                    <i class="bi {{ $f['icon'] }} text-3xl"></i>
-                </div>
-                <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-4 relative z-10 group-hover:text-{{ $f['color'] }}-600 dark:group-hover:text-{{ $f['color'] }}-400 transition-colors">{{ $f['title'] }}</h4>
-                <p class="text-gray-600 dark:text-gray-400 leading-relaxed relative z-10">{{ $f['desc'] }}</p>
-            </div>
-            @endforeach
-        </div>
-    </div>
-
-    {{-- ======================== TIM PENGEMBANG PORTAL ======================== --}}
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 pt-10 border-t border-gray-200 dark:border-gray-800">
-        <div class="text-center mb-12 fade-in-up">
-            <span class="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest bg-indigo-50 dark:bg-indigo-950/40 px-4 py-1.5 rounded-full border border-indigo-100 dark:border-indigo-900/30 mb-4">
-                <i class="bi bi-code-slash"></i>
-                Pengembang
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-3">Tim Pengembang Portal</h2>
-            <div class="w-16 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full mx-auto mb-4"></div>
-            <p class="text-gray-600 dark:text-gray-400">Di balik terciptanya Portal Karya terintegrasi ini.</p>
-        </div>
-
-        <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 p-8 md:p-10 hover:shadow-xl transition-all duration-300 flex flex-col md:flex-row items-center gap-8 fade-in-up glow-ring relative overflow-hidden">
-            {{-- Decorative --}}
-            <div class="absolute -right-16 -bottom-16 w-48 h-48 bg-gradient-to-tl from-indigo-100 dark:from-indigo-950/20 to-transparent rounded-full opacity-50"></div>
-
-            <div class="w-full md:w-1/3 flex justify-center relative z-10">
-                <div class="relative group bg-gray-200 dark:bg-gray-700 rounded-full" :class="loaded ? '' : 'animate-pulse'" x-data="{ loaded: false }" x-init="if ($refs.img && $refs.img.complete) loaded = true">
-                    {{-- Gradient ring --}}
-                    <div class="absolute -inset-1.5 bg-gradient-to-tr from-indigo-600 via-purple-500 to-pink-500 rounded-full opacity-30 group-hover:opacity-70 transition-opacity duration-300 blur-sm animate-spin-slow"></div>
-                    <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-600 via-purple-500 to-pink-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    <img x-ref="img" src="https://github.com/anandra00.png" alt="Anandra Dandi Anugrah" 
-                         class="relative w-40 h-40 rounded-full object-cover border-4 border-white dark:border-gray-700 shadow-lg group-hover:scale-105 transition-all duration-300" 
-                         loading="lazy"
-                         @load="loaded = true"
-                         :class="loaded ? 'opacity-100' : 'opacity-0'"
-                         onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Anandra+Dandi+Anugrah&background=4f46e5&color=fff&size=180';">
-                </div>
-            </div>
-            <div class="w-full md:w-2/3 text-center md:text-left relative z-10">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 mb-3 border border-indigo-100 dark:border-indigo-800">
-                    Lead Full-Stack Developer
-                </span>
-                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Anandra Dandi Anugrah</h3>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 font-medium">Mahasiswa Teknologi Rekayasa Perangkat Lunak SV IPB</p>
-                <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
-                    Merancang dan mengembangkan Portal Karya ini dengan arsitektur Modular Monolith, mengoptimalkan database, menyelaraskan mode gelap premium, serta membangun REST API publik untuk menyediakan integrasi yang andal dan aman bagi program studi.
+        <div class="bg-white dark:bg-night-surface border border-rule dark:border-night-rule p-6 sm:p-8">
+            <div role="tabpanel" id="panel-visi" aria-labelledby="tab-visi" x-show="tab === 'visi'">
+                <h3 class="font-sans font-semibold text-base text-ink dark:text-night-ink mb-3">Visi Program Studi</h3>
+                <p class="text-base text-ink-muted dark:text-night-muted leading-relaxed max-w-3xl">
+                    {{ $profil->visi ?? '[PERLU DIISI: visi resmi program studi]' }}
                 </p>
-                
-                {{-- Badges Keahlian --}}
-                <div class="flex flex-wrap gap-2 mb-6 justify-center md:justify-start">
-                    @foreach(['Laravel 11', 'PHP 8.2+', 'Tailwind CSS', 'Alpine.js', 'MySQL'] as $skill)
-                    <span class="px-3 py-1 text-xs font-semibold bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-default">{{ $skill }}</span>
-                    @endforeach
-                </div>
+            </div>
 
-                {{-- Jejaring Sosial --}}
-                <div class="flex gap-3 justify-center md:justify-start">
-                    <a href="https://github.com/anandra00" target="_blank" class="w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-500 hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all duration-300 hover:scale-110">
-                        <i class="bi bi-github text-lg"></i>
-                    </a>
-                    <a href="#" class="w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-500 hover:bg-blue-600 hover:text-white transition-all duration-300 hover:scale-110">
-                        <i class="bi bi-linkedin text-lg"></i>
-                    </a>
-                    <a href="mailto:anandra00@apps.ipb.ac.id" class="w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-500 hover:bg-red-500 hover:text-white transition-all duration-300 hover:scale-110">
-                        <i class="bi bi-envelope text-lg"></i>
-                    </a>
+            <div role="tabpanel" id="panel-misi" aria-labelledby="tab-misi" x-show="tab === 'misi'" x-cloak>
+                <h3 class="font-sans font-semibold text-base text-ink dark:text-night-ink mb-3">Misi Program Studi</h3>
+                <div class="editorial-body text-base text-ink-muted dark:text-night-muted max-w-3xl">
+                    {!! nl2br(e($profil->misi ?? '[PERLU DIISI: misi resmi program studi]')) !!}
+                </div>
+            </div>
+
+            <div role="tabpanel" id="panel-capaian" aria-labelledby="tab-capaian" x-show="tab === 'capaian'" x-cloak>
+                <h3 class="font-sans font-semibold text-base text-ink dark:text-night-ink mb-3">Capaian Pembelajaran</h3>
+                <div class="editorial-body text-base text-ink-muted dark:text-night-muted max-w-3xl">
+                    {!! nl2br(e($profil->capaian ?? '[PERLU DIISI: capaian pembelajaran lulusan resmi]')) !!}
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-</main>
+    {{-- Pengembang Portal (bersih tanpa gambar eksternal terblokir CSP) --}}
+    <section class="pt-8 border-t border-rule dark:border-night-rule">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            <div class="md:col-span-4">
+                <h2 class="font-serif font-bold text-2xl text-ink dark:text-night-ink">Pengembang Portal</h2>
+                <p class="text-sm text-ink-muted dark:text-night-muted mt-2 leading-relaxed">
+                    Keterangan tim teknis pengembang aplikasi portal karya program studi.
+                </p>
+            </div>
+            <div class="md:col-span-8 bg-white dark:bg-night-surface border border-rule dark:border-night-rule p-6 flex flex-col sm:flex-row gap-6 items-start">
+                <div class="w-16 h-16 shrink-0 bg-ink text-white flex items-center justify-center font-serif font-bold text-xl border-b-4 border-sv" aria-hidden="true">
+                    AD
+                </div>
+                <div class="min-w-0">
+                    <h3 class="font-sans font-bold text-lg text-ink dark:text-night-ink">Anandra Dandi Anugrah</h3>
+                    <p class="text-sm text-ink-muted dark:text-night-muted">Mahasiswa TRPL Sekolah Vokasi IPB · Pengembang Utama Portal</p>
+                    <p class="text-sm text-ink-muted dark:text-night-muted mt-3 leading-relaxed">
+                        Merancang fondasi aplikasi modular monolith berbasis Laravel 12, PHP 8.2+, Tailwind CSS, Alpine.js, dan REST API publik untuk katalog karya mahasiswa serta manajemen akademik.
+                    </p>
+                    <div class="mt-4 flex flex-wrap items-center gap-4 text-sm font-medium">
+                        <a href="https://github.com/anandra00" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-ipb dark:text-[#8FB0FF] hover:underline underline-offset-4">
+                            <x-icon name="external" class="w-4 h-4" />
+                            <span>GitHub</span>
+                        </a>
+                        <a href="mailto:anandra00@apps.ipb.ac.id" class="inline-flex items-center gap-1.5 text-ipb dark:text-[#8FB0FF] hover:underline underline-offset-4">
+                            <x-icon name="mail" class="w-4 h-4" />
+                            <span>anandra00@apps.ipb.ac.id</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
 @endsection

@@ -23,21 +23,21 @@
                     @csrf
                     @method("delete")
                     <button type="submit" class="btn btn-danger" style="width: 100%; justify-content: center;">
-                        <i data-feather="trash-2" style="width: 16px; height: 16px;"></i>
+                        <x-icon name="trash" style="width: 15px; height: 15px;" />
                         Hapus
                     </button>
                 </form>
                 <a href="{{ route('karya.show', $karya->id) }}" class="btn btn-primary" style="flex: 1; justify-content: center;">
-                    <i data-feather="eye" style="width: 16px; height: 16px;"></i>
+                    <x-icon name="eye" style="width: 15px; height: 15px;" />
                     Lihat
-                </a> 
+                </a>
             </div>
         </div>
     @empty
         <div class="dashboard-card" style="grid-column: 1 / -1; justify-content: center; text-align: center; padding: 3rem;">
             <div>
-                <i data-feather="inbox" style="width: 48px; height: 48px; color: var(--text-muted); margin-bottom: 1rem;"></i>
-                <h3 style="font-size: 1.2rem; color: var(--text-main);">Belum ada ajuan karya</h3>
+                <x-icon name="folder" style="width: 36px; height: 36px; color: var(--text-muted); margin: 0 auto 1rem;" />
+                <h3 style="font-size: 1.15rem; color: var(--text-main);">Belum ada ajuan karya</h3>
                 <p style="color: var(--text-muted); margin-top: 0.5rem;">Karya yang diunggah akan muncul di sini.</p>
             </div>
         </div>

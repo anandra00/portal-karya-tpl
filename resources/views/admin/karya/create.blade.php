@@ -9,15 +9,15 @@
         <p class="page-subtitle">Formulir penambahan karya mahasiswa baru</p>
     </div>
     <a href="{{ route('karya.index') }}" class="btn btn-secondary">
-        <i data-feather="arrow-left"></i> Kembali
+        <x-icon name="arrow-left" style="width: 16px; height: 16px;" /> Kembali
     </a>
 </div>
 
 <div class="form-card" style="max-width: 100%;">
     @if ($errors->any())
-        <div style="background-color: #FEE2E2; color: #991B1B; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid #F87171;">
+        <div style="background-color: #FEF2F2; color: #991B1B; padding: 1rem; border-radius: 2px; margin-bottom: 1.5rem; border: 1px solid #FECACA;">
             <div style="display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 0.5rem;">
-                <i data-feather="alert-circle" style="width: 18px; height: 18px;"></i> Oops! Ada kesalahan:
+                <x-icon name="alert" style="width: 16px; height: 16px;" /> Periksa kembali isian formulir:
             </div>
             <ul style="margin: 0; padding-left: 1.5rem;">
                 @foreach ($errors->all() as $error)
@@ -97,7 +97,7 @@
 
         <div class="action-group">
             <button type="submit" class="btn btn-primary">
-                <i data-feather="save"></i> Simpan ke Validasi
+                <x-icon name="check" style="width: 16px; height: 16px;" /> Simpan ke Validasi
             </button>
             <a href="{{ route('karya.index') }}" class="btn btn-secondary">
                 Batal

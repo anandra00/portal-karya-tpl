@@ -17,8 +17,8 @@ class AdminStoreKaryaRequest extends FormRequest
             'deskripsi' => 'required|string',
             'tim_pembuat' => 'required|string|max:255',
             'tahun' => 'required|integer|min:2000|max:' . (date('Y') + 1),
-            'link_pengumpulan' => 'nullable|url',
-            'preview_karya' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'link_pengumpulan' => 'nullable|url:http,https',
+            'preview_karya' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'file_karya' => 'nullable|file|mimes:pdf|max:10240',
         ];
     }

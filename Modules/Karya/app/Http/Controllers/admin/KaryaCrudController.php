@@ -3,71 +3,60 @@
 namespace Modules\Karya\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
-use Modules\Karya\Models\Karya;
-use Modules\Karya\Models\Kategori;
+use App\Support\ImageUploader;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Modules\Karya\Http\Requests\StoreKaryaRequest;
 use Modules\Karya\Http\Requests\UpdateKaryaRequest;
+use Modules\Karya\Models\Karya;
+use Modules\Karya\Models\Kategori;
 
 class KaryaCrudController extends Controller
 {
-    // ============================================
-    // UNTUK USER BIASA (Frontend)
-    // ============================================
-
-    // Tampilkan semua karya yang ACCEPTED dengan search & filter
     public function karyaUser(Request $request)
     {
         $query = Karya::where('status_validasi', 'accepted')
-                      ->with('reviews');
+            ->with('reviews');
 
-        $search = $request->input('search') ?? $request->input('judul');
+        $search = trim((string) ($request->input('search') ?? $request->input('judul') ?? ''));
+        $kategori = trim((string) $request->input('kategori', ''));
 
-        // Filter berdasarkan search
-        if (!is_null($search) && $search !== '') {
-            $query->where(function($q) use ($search) {
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
                 $q->where('judul', 'like', '%' . $search . '%')
-                  ->orWhere('tim_pembuat', 'like', '%' . $search . '%')
-                  ->orWhere('kategori', 'like', '%' . $search . '%')
-                  ->orWhere('deskripsi', 'like', '%' . $search . '%');
+                    ->orWhere('tim_pembuat', 'like', '%' . $search . '%')
+                    ->orWhere('kategori', 'like', '%' . $search . '%')
+                    ->orWhere('deskripsi', 'like', '%' . $search . '%');
             });
         }
 
-        // Filter berdasarkan kategori
-        if ($request->has('kategori') && $request->kategori != '') {
-            $query->where('kategori', $request->kategori);
+        if ($kategori !== '' && $kategori !== 'Semua') {
+            $query->where('kategori', $kategori);
         }
 
-        $karyas = $query->orderBy('created_at', 'desc')->get();
+        $karya = $query->orderBy('created_at', 'desc')->paginate(9)->withQueryString();
+        $categories = Kategori::orderBy('name')->get();
 
-        $karya = $karyas;
-        $categories = Kategori::all();
-        return view('pages.karya', compact('karya', 'categories'));
+        return view('pages.karya', compact('karya', 'categories', 'search', 'kategori'));
     }
 
-    // Detail karya
     public function userShow(string $id)
     {
         $karya = Karya::with('reviews.user')->findOrFail($id);
-        $review = $karya->reviews;
 
-        // Cek apakah karya sudah ACCEPTED
         if ($karya->status_validasi !== 'accepted') {
-            return redirect()->route('home')
-                           ->with('error', 'Karya ini belum disetujui atau tidak tersedia.');
+            return redirect()->route('karya.public')
+                ->with('error', 'Karya ini belum disetujui atau tidak tersedia.');
         }
 
-        return view('pages.detailkarya', compact('karya', 'review'));
+        $review = $karya->reviews;
+        $safeExternalUrl = ImageUploader::safeHttpUrl($karya->link_pengumpulan);
+
+        return view('pages.detailkarya', compact('karya', 'review', 'safeExternalUrl'));
     }
 
-    // ============================================
-    // UNTUK ADMIN (Backend CRUD)
-    // ============================================
-
-    // Admin - lihat semua karya
     public function index()
     {
         $karyas = Karya::with('user')
@@ -78,13 +67,14 @@ class KaryaCrudController extends Controller
             ->orderBy('deleted_at', 'desc')
             ->get();
 
-        return view('admin.karya.lihatkarya', compact('karyas', 'trashed'));
+        $categories = Kategori::orderBy('name')->get();
+
+        return view('admin.karya.lihatkarya', compact('karyas', 'trashed', 'categories'));
     }
 
-    // Admin - form tambah karya
     public function create()
     {
-        $categories = Kategori::all();
+        $categories = Kategori::orderBy('name')->get();
         return view('admin.karya.create', compact('categories'));
     }
 
@@ -95,7 +85,7 @@ class KaryaCrudController extends Controller
 
         $gambarPath = null;
         if ($request->hasFile('preview_karya')) {
-            $gambarPath = $this->compressAndStoreImage($request->file('preview_karya'), 'karya');
+            $gambarPath = ImageUploader::store($request->file('preview_karya'), 'karya');
         }
 
         $filePath = null;
@@ -112,21 +102,22 @@ class KaryaCrudController extends Controller
             'preview_karya' => $gambarPath,
             'file_karya' => $filePath,
             'tim_pembuat' => $validated['tim_pembuat'],
-            'link_pengumpulan' => $validated['link'],
+            'link_pengumpulan' => $validated['link'] ?? null,
             'status_validasi' => 'submission',
             'tanggal_upload' => now(),
         ]);
 
-        if ($role === 'admin') {
+        Cache::forget('home_stats');
+
+        if (in_array($role, ['admin', 'superadmin'], true)) {
             return redirect()->route('karya.index')
-                ->with('success', 'Karya berhasil ditambahkan!');
+                ->with('success', 'Karya berhasil ditambahkan dan masuk antrean validasi.');
         }
 
         return redirect()->route('unggah')
-            ->with('success', 'Karya berhasil diunggah! Menunggu validasi admin.');
+            ->with('success', 'Karya berhasil diajukan dan sedang menunggu validasi admin.');
     }
 
-    // Admin - lihat detail karya
     public function show(string $id)
     {
         $karya = Karya::with(['user', 'reviews.user'])->findOrFail($id);
@@ -142,7 +133,7 @@ class KaryaCrudController extends Controller
             if ($karya->preview_karya) {
                 Storage::disk('public')->delete($karya->preview_karya);
             }
-            $validated['preview_karya'] = $this->compressAndStoreImage($request->file('preview_karya'), 'karya');
+            $validated['preview_karya'] = ImageUploader::store($request->file('preview_karya'), 'karya');
         }
 
         if ($request->hasFile('file_karya')) {
@@ -153,29 +144,29 @@ class KaryaCrudController extends Controller
         }
 
         $karya->update($validated);
+        Cache::forget('home_stats');
 
-        return redirect()->route('karya.index')->with('success', 'Karya berhasil diupdate!');
+        return redirect()->route('karya.index')->with('success', 'Karya berhasil diperbarui.');
     }
 
-    // Admin - hapus karya
     public function destroy(string $id)
     {
         $karya = Karya::findOrFail($id);
         $karya->delete();
+        Cache::forget('home_stats');
 
-        return redirect()->route('karya.index')->with('success', 'Karya berhasil dihapus!');
+        return redirect()->route('karya.index')->with('success', 'Karya dipindahkan ke Sampah.');
     }
 
-    // Admin - memulihkan karya terhapus
     public function restore($id)
     {
         $karya = Karya::onlyTrashed()->findOrFail($id);
         $karya->restore();
+        Cache::forget('home_stats');
 
-        return redirect()->route('karya.index')->with('success', 'Karya berhasil dipulihkan!');
+        return redirect()->route('karya.index')->with('success', 'Karya berhasil dipulihkan.');
     }
 
-    // Admin - force delete
     public function forceDelete($id)
     {
         $karya = Karya::onlyTrashed()->findOrFail($id);
@@ -186,62 +177,22 @@ class KaryaCrudController extends Controller
             Storage::disk('public')->delete($karya->file_karya);
         }
         $karya->forceDelete();
+        Cache::forget('home_stats');
 
-        return redirect()->route('karya.index')->with('success', 'Karya berhasil dihapus secara permanen!');
+        return redirect()->route('karya.index')->with('success', 'Karya dihapus permanen.');
     }
 
     public function ajuanKarya()
     {
-        $karyas = Karya::where('status_validasi', 'submission')->get();
+        $karyas = Karya::where('status_validasi', 'submission')->latest()->get();
         return view('admin.karya.ajuankarya', compact('karyas'));
     }
 
     public function lihatKarya()
     {
-        $karyas = Karya::where('status_validasi', 'accepted')->orderBy('created_at', 'desc')->get();        
-        $trashed = collect();
-        return view('admin.karya.lihatkarya', compact('karyas', 'trashed'));
-    }
-
-    private function compressAndStoreImage($uploadedFile, $folder, $quality = 75)
-    {
-        $extension = $uploadedFile->getClientOriginalExtension();
-        $fileName = time() . '_' . Str::random(10) . '.' . $extension;
-        $tempPath = $uploadedFile->getRealPath();
-        
-        $destinationFolder = 'public/' . $folder;
-        if (!Storage::exists($destinationFolder)) {
-            Storage::makeDirectory($destinationFolder);
-        }
-        
-        $destinationPath = storage_path('app/' . $destinationFolder . '/' . $fileName);
-        
-        try {
-            $info = getimagesize($tempPath);
-            $mime = $info['mime'] ?? '';
-            
-            if ($mime === 'image/jpeg' || $mime === 'image/jpg') {
-                $image = imagecreatefromjpeg($tempPath);
-                if ($image) {
-                    imagejpeg($image, $destinationPath, $quality);
-                    imagedestroy($image);
-                    return $folder . '/' . $fileName;
-                }
-            } elseif ($mime === 'image/png') {
-                $image = imagecreatefrompng($tempPath);
-                if ($image) {
-                    imagealphablending($image, false);
-                    imagesavealpha($image, true);
-                    $pngQuality = 9 - round(($quality / 100) * 9);
-                    imagepng($image, $destinationPath, $pngQuality);
-                    imagedestroy($image);
-                    return $folder . '/' . $fileName;
-                }
-            }
-        } catch (\Exception $e) {
-            // Fallback if compression fails
-        }
-        
-        return $uploadedFile->store($folder, 'public');
+        $karyas = Karya::where('status_validasi', 'accepted')->orderBy('created_at', 'desc')->get();
+        $trashed = Karya::onlyTrashed()->orderBy('deleted_at', 'desc')->get();
+        $categories = Kategori::orderBy('name')->get();
+        return view('admin.karya.lihatkarya', compact('karyas', 'trashed', 'categories'));
     }
 }

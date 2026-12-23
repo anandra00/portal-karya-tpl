@@ -1,128 +1,101 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Karya Teknologi RPL - SV IPB</title>
-  
-  {{-- Favicon TPL --}}
-  <link rel="icon" type="image/png" href="{{ asset('images/logo_TPL.png') }}">
-  
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ asset('css/admin/login.css') }}">
-
-  {{-- Dark Mode Init (Prevent Flash) --}}
-  <script>
-      if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-      } else {
-          document.documentElement.classList.remove('dark');
-      }
-  </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - Portal TRPL SV IPB</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logotpl.png') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-
-<body>
-  <!-- Animated Background Orbs -->
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-
-  <div class="login-container animate-fade-in-up">
-
-    <div class="left-panel">
-      <div class="logos">
-      </div>
-      <div class="welcome-text animate-stagger-1">
-        <h1>Selamat datang di...</h1>
-        <h2>Portal Karya Teknologi Rekayasa Perangkat Lunak</h2>
-        <p>Sekolah Vokasi IPB University</p>
-      </div>
-    </div>
-
-    <div class="right-panel">
-      <div class="login-box animate-stagger-2">
-
-        @if(session('success'))
-          <div class="modern-alert alert-success">
-            <svg class="alert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            <span>{{ session('success') }}</span>
-          </div>
-        @endif
-
-        @if(session('error'))
-          <div class="modern-alert alert-error">
-            <svg class="alert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            <span>{{ session('error') }}</span>
-          </div>
-        @endif
-
-        @if($errors->any())
-          <div class="modern-alert alert-error">
-            <svg class="alert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            <ul style="margin: 0; padding-left: 1rem; text-align: left; font-size: 0.85rem; list-style-type: disc;">
-              @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-              @endforeach
-            </ul>
-          </div>
-        @endif
-
-        <h2>Masuk</h2>
-        <p>Masuk untuk dapat mengeksplorasi karya!</p>
-        <form action="{{ route('login.submit') }}" method="POST">
-          @csrf
-          @method("POST")
-          
-          <div class="input-wrapper animate-stagger-3">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="Masukkan email" required>
-          </div>
-
-          <div class="input-wrapper animate-stagger-4">
-            <label for="password">Kata Sandi</label>
-            <div class="input-group">
-              <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" required>
-              <button type="button" class="toggle-password" onclick="togglePassword()" tabindex="-1" aria-label="Toggle password visibility">
-                <svg id="eye-icon-show" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: block;">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                </svg>
-                <svg id="eye-icon-hide" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: none;">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a10.05 10.05 0 011.533-3.033m3.03-3.03A9.922 9.922 0 0112 5c4.478 0 8.268 2.943 9.542 7a10.02 10.02 0 01-1.534 3.033m-3.03 3.03l-7.394-7.394m11.238 11.238l-7.394-7.394m11.238 11.238L3 3" />
-                </svg>
-              </button>
+<body class="bg-soft text-ink min-h-screen flex flex-col">
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+        {{-- Panel Identitas Kiri dengan 3 Logo Resmi Transparan --}}
+        <aside class="lg:col-span-5 bg-go-dark text-white p-8 sm:p-12 flex flex-col justify-between">
+            <div class="flex items-center gap-4">
+                <img src="{{ asset('images/logo_IPB3.png') }}" alt="Logo IPB University" class="h-10 w-auto object-contain brightness-125 contrast-110">
+                <span class="h-7 w-px bg-white/25" aria-hidden="true"></span>
+                <img src="{{ asset('images/logosv.png') }}" alt="Logo Sekolah Vokasi IPB" class="h-10 w-auto object-contain">
+                <span class="h-7 w-px bg-white/25" aria-hidden="true"></span>
+                <img src="{{ asset('images/logotpl.png') }}" alt="Logo TRPL" class="h-10 w-auto object-contain">
             </div>
-          </div>
 
-          <button class="login-btn animate-stagger-5" type="submit">Masuk</button>
+            <div class="my-10 lg:my-0">
+                <p class="font-mono text-xs text-[#F472B6] mb-3">TRPL SV IPB</p>
+                <h1 class="font-display font-extrabold text-3xl sm:text-4xl leading-[1.1] tracking-[-0.03em]">
+                    Portal Karya &amp; Akademik TRPL
+                </h1>
+                <p class="mt-4 text-sm sm:text-base text-white/75 leading-relaxed max-w-md">
+                    Masuk untuk mengunggah karya mahasiswa (email @apps.ipb.ac.id), memberi ulasan pada karya terpublikasi, atau mengelola konten program studi.
+                </p>
+            </div>
 
-          <div class="links animate-stagger-6">
-            <p>Belum punya akun? <a href="{{ route('register') }}" class="signup">Daftar</a></p>
-            <a href="{{ route('forgot-password') }}" class="forgot">Lupa kata sandi?</a>
-          </div>
-        </form>
-      </div>
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-sm text-white/80 hover:text-white min-h-[44px] w-max">
+                <x-icon name="arrow-left" class="w-4 h-4" />
+                <span>Kembali ke Beranda</span>
+            </a>
+        </aside>
+
+        {{-- Panel Form Kanan --}}
+        <main class="lg:col-span-7 flex items-center justify-center px-5 sm:px-10 py-10">
+            <div class="w-full max-w-md bg-white border border-rule p-6 sm:p-8" x-data="{ showPw: false }">
+                <h2 class="font-serif font-bold text-2xl text-ink">Masuk Akun</h2>
+                <p class="text-sm text-ink-muted mt-1 mb-6">Gunakan email dan kata sandi yang terdaftar.</p>
+
+                @if(session('success'))
+                    <div role="status" class="mb-5 border border-ipb bg-ipb-soft px-4 py-3 text-sm text-ink">{{ session('success') }}</div>
+                @endif
+                @if(session('error'))
+                    <div role="alert" class="mb-5 border border-[#B42318] bg-[#FEF3F2] px-4 py-3 text-sm text-[#7A271A]">{{ session('error') }}</div>
+                @endif
+                @if($errors->any())
+                    <div role="alert" class="mb-5 border border-[#B42318] bg-[#FEF3F2] px-4 py-3 text-sm text-[#7A271A]">
+                        <ul class="list-disc list-inside space-y-0.5">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form action="{{ route('login.submit') }}" method="POST" class="space-y-5">
+                    @csrf
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-ink mb-1.5">Email</label>
+                        <input id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="email"
+                               placeholder="nama@apps.ipb.ac.id"
+                               class="w-full min-h-[44px] px-3.5 bg-paper border border-rule rounded-sm text-sm text-ink focus:border-ipb focus:ring-ipb">
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="password" class="block text-sm font-semibold text-ink">Kata Sandi</label>
+                            <a href="{{ route('forgot-password') }}" class="text-xs font-medium text-ipb hover:underline">Lupa kata sandi?</a>
+                        </div>
+                        <div class="relative">
+                            <input id="password" :type="showPw ? 'text' : 'password'" name="password" required autocomplete="current-password"
+                                   placeholder="Masukkan kata sandi"
+                                   class="w-full min-h-[44px] pl-3.5 pr-12 bg-paper border border-rule rounded-sm text-sm text-ink focus:border-ipb focus:ring-ipb">
+                            <button type="button"
+                                    @click="showPw = !showPw"
+                                    :aria-label="showPw ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'"
+                                    class="absolute right-0 top-0 bottom-0 w-11 inline-flex items-center justify-center text-ink-muted hover:text-ink">
+                                <x-icon name="eye" x-show="!showPw" class="w-4 h-4" />
+                                <x-icon name="eye-off" x-show="showPw" x-cloak class="w-4 h-4" />
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full min-h-[44px] bg-ipb text-white font-semibold text-sm rounded-sm hover:bg-ipb-hover transition-colors">
+                        Masuk
+                    </button>
+                </form>
+
+                <p class="mt-6 pt-5 border-t border-rule text-sm text-ink-muted text-center">
+                    Belum punya akun?
+                    <a href="{{ route('register') }}" class="font-semibold text-ink hover:text-ipb underline underline-offset-4 ml-1">Daftar Akun</a>
+                </p>
+            </div>
+        </main>
     </div>
-  </div>
-
-  <script>
-    function togglePassword() {
-      const pass = document.getElementById("password");
-      const iconShow = document.getElementById("eye-icon-show");
-      const iconHide = document.getElementById("eye-icon-hide");
-
-      if (pass.type === "password") {
-        pass.type = "text";
-        iconShow.style.display = "none";
-        iconHide.style.display = "block";
-      } else {
-        pass.type = "password";
-        iconShow.style.display = "block";
-        iconHide.style.display = "none";
-      }
-    }
-  </script>
 </body>
-
 </html>

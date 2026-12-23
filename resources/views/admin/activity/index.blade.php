@@ -10,8 +10,8 @@
     </div>
     <form action="{{ route('admin.activity-logs.clear') }}" method="POST" class="delete-form" data-name="Seluruh Jejak Audit Sistem" style="margin: 0;">
         @csrf
-        <button type="submit" class="btn btn-danger" style="padding: 0.5rem 1rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;">
-            <i data-feather="trash-2" style="width: 18px; height: 18px;"></i> Bersihkan Log
+        <button type="submit" class="btn btn-danger" style="padding: 0.5rem 1rem; border-radius: 2px; display: inline-flex; align-items: center; gap: 6px;">
+            <x-icon name="trash" style="width: 16px; height: 16px;" /> Bersihkan Log
         </button>
     </form>
 </div>
@@ -32,7 +32,7 @@
                 @forelse($logs as $log)
                     <tr style="border-bottom: 1px solid var(--border-color);">
                         <td style="padding: 1rem;">
-                            <span style="display: inline-flex; align-items: center; background: rgba(107, 114, 128, 0.1); color: var(--text-muted); padding: 0.25rem 0.75rem; border-radius: 999px; font-weight: 600; font-size: 0.85rem;">
+                            <span style="display: inline-flex; align-items: center; background: var(--bg-main); color: var(--text-main); padding: 0.2rem 0.55rem; border: 1px solid var(--border-color); border-radius: 2px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 0.78rem;">
                                 {{ $log->type }}
                             </span>
                         </td>
@@ -44,19 +44,19 @@
                         </td>
                         <td style="padding: 1rem; color: var(--text-main);">
                             <div style="display: flex; align-items: center; gap: 8px;">
-                                <i data-feather="user" style="width: 16px; height: 16px; color: var(--primary);"></i>
+                                <x-icon name="user" style="width: 15px; height: 15px; color: var(--primary);" />
                                 <span>{{ $log->validasi ?? 'Sistem' }}</span>
                             </div>
                         </td>
                         <td style="padding: 1rem; text-align: right; color: var(--text-muted); font-size: 0.9rem;">
-                            {{ $log->created_at->diffForHumans() }}
+                            {{ $log->created_at ? $log->created_at->diffForHumans() : '-' }}
                         </td>
                     </tr>
                 @empty
                     <tr>
                         <td colspan="5" style="text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
-                            <i data-feather="clock" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
-                            <p style="margin: 0; font-size: 1.1rem;">Belum ada aktivitas tercatat.</p>
+                            <x-icon name="clock" style="width: 36px; height: 36px; margin: 0 auto 0.75rem;" />
+                            <p style="margin: 0; font-size: 1rem;">Belum ada aktivitas tercatat.</p>
                         </td>
                     </tr>
                 @endforelse

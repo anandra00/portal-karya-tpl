@@ -1,299 +1,381 @@
 @extends('layouts.app')
 
-@section('title', 'Halaman Utama')
+@section('title', 'Program Studi Teknologi Rekayasa Perangkat Lunak - Sekolah Vokasi IPB')
 
-
-
-{{-- BAGIAN HERO --}}
-@section('hero')
-@include('partials.hero', [
-    'title' => 'Selamat Datang di Portal TRPL',
-    'subtitle' => 'Portal Resmi Program Studi Teknologi Rekayasa Perangkat Lunak SV IPB University'
-])
+@section('meta')
+    <meta name="description" content="Portal resmi Program Studi Sarjana Terapan (D4) Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi IPB University: kurikulum 8 semester, direktori dosen, karya mahasiswa, dan berita.">
 @endsection
 
 @section('content')
+{{-- 1. HERO FULL-BLEED DENGAN TAB SUDUT MEMBULAT (REFERENSI GOJEK) --}}
+<section class="relative bg-go-slate overflow-hidden">
+    <div class="relative min-h-[460px] sm:min-h-[540px] lg:min-h-[620px] flex flex-col justify-between">
+        <img src="{{ asset('images/gunung-gede.webp') }}"
+             alt="Gedung dan air mancur Kampus Gunung Gede Sekolah Vokasi IPB University"
+             class="absolute inset-0 w-full h-full object-cover object-center">
+        {{-- Scrim atas-bawah halus untuk keterbacaan logo dan tab --}}
+        <div class="absolute inset-0 bg-gradient-to-b from-[#101820]/70 via-[#101820]/15 to-[#101820]/80" aria-hidden="true"></div>
 
-{{-- NOTIFIKASI: Hanya muncul jika session 'show_welcome' ada --}}
-@if (session('show_welcome') && Auth::check())
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
-    <div x-data="{ show: true }" x-show="show" 
-         x-transition:leave="transition ease-in duration-300"
-         x-transition:leave-start="opacity-100 translate-y-0"
-         x-transition:leave-end="opacity-0 -translate-y-4"
-         class="relative bg-gradient-to-r from-emerald-50 to-green-50 dark:from-emerald-950/30 dark:to-green-950/30 border border-emerald-200 dark:border-emerald-800/50 text-emerald-800 dark:text-emerald-300 px-6 py-4 rounded-2xl text-center mb-6 shadow-sm" role="alert">
-        <i class="bi bi-hand-thumbs-up-fill mr-2"></i>
-        Selamat datang, <strong>{{ Auth::user()->name }}!</strong>
-        <button @click="show = false" type="button" class="absolute top-0 bottom-0 right-0 px-4 py-3 text-emerald-500 hover:text-emerald-700 transition-colors">
-            <i class="bi bi-x-lg"></i>
-        </button>
-    </div>
-</div>
-@endif
-
-<section class="py-16 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
-    
-    {{-- BAGIAN HIGHLIGHT PORTAL --}}
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 fade-in-up">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            @php
-                $highlights = [
-                    ['icon' => 'bi-rocket-takeoff', 'title' => 'Inovasi Berkelanjutan', 'desc' => 'Portal ini menjadi wadah utama bagi mahasiswa TRPL untuk memamerkan solusi teknologi yang relevan dengan kebutuhan industri masa kini.', 'color' => 'indigo', 'gradient' => 'from-indigo-500 to-purple-500'],
-                    ['icon' => 'bi-people', 'title' => 'Kolaborasi Tim', 'desc' => 'Setiap karya merupakan hasil kerja keras tim mahasiswa yang mengedepankan kolaborasi, komunikasi, dan manajemen proyek yang baik.', 'color' => 'emerald', 'gradient' => 'from-emerald-500 to-teal-500'],
-                    ['icon' => 'bi-star', 'title' => 'Standar Industri', 'desc' => 'Aplikasi yang dikembangkan berpedoman pada standar industri teknologi, mulai dari UI/UX, keamanan, hingga efisiensi sistem.', 'color' => 'amber', 'gradient' => 'from-amber-500 to-orange-500'],
-                ];
-            @endphp
-
-            @foreach ($highlights as $i => $h)
-            <div class="group bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-all duration-500 relative overflow-hidden glow-ring">
-                {{-- Decorative gradient orb --}}
-                <div class="absolute -right-8 -top-8 w-32 h-32 bg-gradient-to-br {{ $h['gradient'] }} rounded-full opacity-[0.06] group-hover:opacity-[0.12] group-hover:scale-125 transition-all duration-500"></div>
-                
-                <div class="w-14 h-14 bg-{{ $h['color'] }}-100 dark:bg-{{ $h['color'] }}-900/40 text-{{ $h['color'] }}-600 dark:text-{{ $h['color'] }}-400 rounded-2xl flex items-center justify-center mb-6 relative z-10 group-hover:scale-110 transition-transform duration-300">
-                    <i class="bi {{ $h['icon'] }} text-2xl"></i>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3 relative z-10 group-hover:text-{{ $h['color'] }}-600 dark:group-hover:text-{{ $h['color'] }}-400 transition-colors">{{ $h['title'] }}</h3>
-                <p class="text-gray-600 dark:text-gray-400 relative z-10 leading-relaxed">{{ $h['desc'] }}</p>
+        {{-- Lockup 3 Logo Resmi Transparan (Kampus, Fakultas, Prodi) tanpa kotak latar --}}
+        <div class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-6 lg:px-8 pt-7 sm:pt-9">
+            <div class="inline-flex items-center gap-4 sm:gap-5">
+                <img src="{{ asset('images/logo_IPB3.png') }}"
+                     alt="Logo IPB University"
+                     class="h-11 sm:h-14 w-auto object-contain brightness-125 contrast-110">
+                <span class="h-8 sm:h-10 w-px bg-white/35" aria-hidden="true"></span>
+                <img src="{{ asset('images/logosv.png') }}"
+                     alt="Logo Sekolah Vokasi IPB University"
+                     class="h-11 sm:h-14 w-auto object-contain">
+                <span class="h-8 sm:h-10 w-px bg-white/35" aria-hidden="true"></span>
+                <img src="{{ asset('images/logotpl.png') }}"
+                     alt="Logo Program Studi TRPL"
+                     class="h-11 sm:h-14 w-auto object-contain">
             </div>
-            @endforeach
+        </div>
+
+        {{-- Tab Judul Bulat Khas Referensi Gojek di Sudut Bawah Kanan --}}
+        <div class="relative z-10 w-full mt-16 md:mt-24 flex justify-end">
+            <div class="w-full md:w-[74%] lg:w-[60%] bg-ipb text-white px-6 sm:px-10 lg:px-12 py-8 sm:py-10 lg:py-12 rounded-t-[36px] md:rounded-tr-none md:rounded-tl-[72px]">
+                <p class="font-mono text-xs sm:text-sm text-white/85 mb-2.5">
+                    Program Sarjana Terapan (D4) · Sekolah Vokasi IPB
+                </p>
+                <h1 class="font-display font-extrabold text-[2rem] sm:text-4xl lg:text-[3.1rem] leading-[1.08] tracking-[-0.03em] text-white">
+                    Teknologi Rekayasa Perangkat Lunak
+                </h1>
+                <div class="mt-6 flex flex-wrap items-center gap-4">
+                    <x-button :href="route('karya.public')" variant="white">
+                        <span>Telusuri Karya Mahasiswa</span>
+                    </x-button>
+                    <a href="{{ route('pendaftaran') }}" class="min-h-[44px] inline-flex items-center text-sm font-bold text-white underline underline-offset-4 decoration-2 hover:text-white/80">
+                        Panduan Pendaftaran
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- 2. PITA MISI & POSISI (SOLID #101820) --}}
+<section class="bg-go-dark text-white">
+    <div class="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 pt-16 pb-14 md:pt-24 md:pb-20 text-center">
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-[2.75rem] leading-[1.15] tracking-[-0.025em] text-white">
+            Rekayasa perangkat lunak terapan, dari analisis hingga produk nyata
+        </h2>
+        <p class="mt-5 text-base sm:text-lg text-white/75 leading-relaxed max-w-2xl mx-auto">
+            Pendidikan vokasi 8 semester dengan praktik basis data, keamanan, komputasi awan, Enrichment Course di semester 6, dan Immersive Program di semester 7.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <x-button :href="route('matakuliah.user')" variant="primary">
+                Lihat Kurikulum 8 Semester
+            </x-button>
+            <x-button :href="route('tentang')" variant="outline-light">
+                Profil Prodi
+            </x-button>
         </div>
     </div>
 
-    {{-- BAGIAN STATISTIK PORTAL --}}
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24 fade-in-up"
-         x-data="{
-             countKarya: 0,
-             countDosen: 0,
-             countReview: 0,
-             countMatkul: 0,
-             targetKarya: {{ $karyas_count }},
-             targetDosen: {{ $dosens_count }},
-             targetReview: {{ $reviews_count }},
-             targetMatkul: {{ $matkuls_count }},
-             animated: false,
-             animate() {
-                 if (this.animated) return;
-                 this.animated = true;
-                 const duration = 1500;
-                 const steps = 60;
-                 const stepTime = duration / steps;
-                 let step = 0;
-                 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
-                 const timer = setInterval(() => {
-                     step++;
-                     const progress = easeOutCubic(step / steps);
-                     this.countKarya = Math.round(this.targetKarya * progress);
-                     this.countDosen = Math.round(this.targetDosen * progress);
-                     this.countReview = Math.round(this.targetReview * progress);
-                     this.countMatkul = Math.round(this.targetMatkul * progress);
-                     
-                     if (step >= steps) {
-                         this.countKarya = this.targetKarya;
-                         this.countDosen = this.targetDosen;
-                         this.countReview = this.targetReview;
-                         this.countMatkul = this.targetMatkul;
-                         clearInterval(timer);
-                     }
-                 }, stepTime);
-             }
-         }"
-         x-init="
-             const observer = new IntersectionObserver((entries) => {
-                 if (entries[0].isIntersecting) {
-                     animate();
-                 }
-             }, { threshold: 0.1 });
-             observer.observe($el);
-         ">
-        <div class="bg-gradient-to-br from-indigo-50/80 via-white to-purple-50/50 dark:from-gray-800 dark:via-gray-800/90 dark:to-gray-800 rounded-3xl shadow-lg border border-indigo-100/50 dark:border-gray-700/50 p-8 sm:p-12 transition-colors duration-300 relative overflow-hidden">
-            {{-- Decorative background --}}
-            <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-indigo-200/20 to-purple-200/20 dark:from-indigo-900/10 dark:to-purple-900/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
-            
-            <div class="text-center mb-12 relative z-10">
-                <span class="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest bg-indigo-50 dark:bg-indigo-950/40 px-4 py-1.5 rounded-full border border-indigo-100 dark:border-indigo-900/30">
-                    <i class="bi bi-graph-up-arrow"></i>
-                    Aktivitas Sistem
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight mt-4">Portal dalam Angka</h2>
-                <div class="w-16 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full mx-auto mt-4"></div>
+    {{-- Transisi Lembaran Melengkung ke Area Terang --}}
+    <div class="h-10 md:h-16 bg-paper dark:bg-night-canvas sheet-top -mb-px" aria-hidden="true"></div>
+</section>
+
+{{-- 3. AREA TERANG: DATA NYATA PORTAL + TAHAP KURIKULUM + DOSEN + BERITA --}}
+<div class="bg-paper dark:bg-night-canvas">
+
+    {{-- 3A. Data Nyata Portal (4 Blok Warna Bulat, angka 100% dari DB) --}}
+    <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 pb-14 md:pt-12 md:pb-20">
+        <div class="text-center max-w-2xl mx-auto mb-10 md:mb-12">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ink dark:text-night-ink tracking-[-0.03em]">
+                Data Portal Saat Ini
+            </h2>
+            <p class="mt-3 text-base text-ink-muted dark:text-night-muted">
+                Seluruh angka ditarik langsung dari basis data aplikasi TRPL Sekolah Vokasi IPB.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="rounded-[28px] bg-ipb-soft text-go-dark p-7 sm:p-8 flex flex-col justify-between min-h-[190px]">
+                <span class="font-mono text-xs font-medium text-ipb">01 / KURIKULUM</span>
+                <div class="mt-6">
+                    <p class="font-display font-extrabold text-5xl tabular tracking-[-0.03em]">{{ $matkuls_count }}</p>
+                    <p class="text-sm font-semibold mt-2 text-go-dark/80">Mata kuliah di katalog</p>
+                </div>
             </div>
 
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 relative z-10">
-                @php
-                    $stats = [
-                        ['icon' => 'bi-file-earmark-code', 'label' => 'Karya Terpublikasi', 'model' => 'countKarya', 'color' => 'indigo'],
-                        ['icon' => 'bi-person-badge', 'label' => 'Dosen', 'model' => 'countDosen', 'color' => 'emerald'],
-                        ['icon' => 'bi-chat-left-heart', 'label' => 'Ulasan Pengguna', 'model' => 'countReview', 'color' => 'amber'],
-                        ['icon' => 'bi-journal-code', 'label' => 'Mata Kuliah TRPL', 'model' => 'countMatkul', 'color' => 'pink'],
-                    ];
-                @endphp
-
-                @foreach ($stats as $stat)
-                <div class="text-center p-6 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-3xl border border-gray-100/80 dark:border-gray-700/50 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-400 group">
-                    <div class="w-14 h-14 bg-{{ $stat['color'] }}-100 dark:bg-{{ $stat['color'] }}-900/40 text-{{ $stat['color'] }}-600 dark:text-{{ $stat['color'] }}-400 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                        <i class="bi {{ $stat['icon'] }} text-xl"></i>
-                    </div>
-                    <div class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight tabular-nums" x-text="{{ $stat['model'] }}">0</div>
-                    <div class="text-xs sm:text-sm font-semibold text-gray-500 dark:text-gray-400 mt-2">{{ $stat['label'] }}</div>
+            <div class="rounded-[28px] bg-ipb text-white p-7 sm:p-8 flex flex-col justify-between min-h-[190px]">
+                <span class="font-mono text-xs font-medium text-white/75">02 / DURASI</span>
+                <div class="mt-6">
+                    <p class="font-display font-extrabold text-5xl tabular tracking-[-0.03em]">08</p>
+                    <p class="text-sm font-semibold mt-2 text-white/85">Semester D4 vokasi</p>
                 </div>
+            </div>
+
+            <div class="rounded-[28px] bg-sv-soft text-go-dark p-7 sm:p-8 flex flex-col justify-between min-h-[190px]">
+                <span class="font-mono text-xs font-medium text-sv">03 / PENGAJAR</span>
+                <div class="mt-6">
+                    <p class="font-display font-extrabold text-5xl tabular tracking-[-0.03em]">{{ sprintf('%02d', $dosens_count) }}</p>
+                    <p class="text-sm font-semibold mt-2 text-go-dark/80">Dosen terdata</p>
+                </div>
+            </div>
+
+            <div class="rounded-[28px] bg-go-dark text-white p-7 sm:p-8 flex flex-col justify-between min-h-[190px]">
+                <span class="font-mono text-xs font-medium text-[#F472B6]">04 / ARSIP</span>
+                <div class="mt-6">
+                    <p class="font-display font-extrabold text-5xl tabular tracking-[-0.03em]">{{ sprintf('%02d', $karyas_count) }}</p>
+                    <p class="text-sm font-semibold mt-2 text-white/80">Karya terpublikasi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 3B. Empat Tahap Kurikulum (Grid Terbuka Tanpa Kotak Berat) --}}
+    <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 md:py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ink dark:text-night-ink tracking-[-0.03em]">
+                    Empat Tahap Pembelajaran
+                </h2>
+                <p class="mt-2 text-base text-ink-muted dark:text-night-muted">
+                    Susunan nyata mata kuliah dari fondasi pemrograman hingga proyek akhir.
+                </p>
+            </div>
+            <x-button :href="route('matakuliah.user')" variant="secondary">Buka Tabel 8 Semester</x-button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <a href="{{ route('matakuliah.user', ['sem' => 1]) }}" class="group block">
+                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-ipb-soft text-ipb font-mono text-xs font-medium">S01-S02</span>
+                <h3 class="font-display font-bold text-xl text-ink dark:text-night-ink mt-4 group-hover:text-ipb dark:group-hover:text-[#8FB0FF]">Fondasi &amp; Web Dasar</h3>
+                <p class="text-sm text-ink-muted dark:text-night-muted mt-2 leading-relaxed">Berpikir komputasional, dasar pemrograman, logika informatika, algoritma &amp; struktur data, serta perancangan web.</p>
+            </a>
+
+            <a href="{{ route('matakuliah.user', ['sem' => 3]) }}" class="group block">
+                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-ipb-soft text-ipb font-mono text-xs font-medium">S03-S04</span>
+                <h3 class="font-display font-bold text-xl text-ink dark:text-night-ink mt-4 group-hover:text-ipb dark:group-hover:text-[#8FB0FF]">Rekayasa &amp; Sistem</h3>
+                <p class="text-sm text-ink-muted dark:text-night-muted mt-2 leading-relaxed">Rekayasa kebutuhan, basis data, keamanan perangkat lunak, PBO, pemrograman web &amp; mobile, dan komputasi awan.</p>
+            </a>
+
+            <a href="{{ route('matakuliah.user', ['sem' => 5]) }}" class="group block">
+                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-sv text-white font-mono text-xs font-medium">S05-S06</span>
+                <h3 class="font-display font-bold text-xl text-ink dark:text-night-ink mt-4 group-hover:text-sv dark:group-hover:text-sv-dark">Jaminan Mutu &amp; Enrichment</h3>
+                <p class="text-sm text-ink-muted dark:text-night-muted mt-2 leading-relaxed">Pengujian PL, manajemen proyek TI, big data, SIG, serta Enrichment Course 22 SKS praktik.</p>
+            </a>
+
+            <a href="{{ route('matakuliah.user', ['sem' => 7]) }}" class="group block">
+                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-go-dark text-white dark:bg-white dark:text-go-dark font-mono text-xs font-medium">S07-S08</span>
+                <h3 class="font-display font-bold text-xl text-ink dark:text-night-ink mt-4 group-hover:text-ipb dark:group-hover:text-[#8FB0FF]">Immersive &amp; Proyek Akhir</h3>
+                <p class="text-sm text-ink-muted dark:text-night-muted mt-2 leading-relaxed">Immersive Program 14 SKS, work plan, seminar, dan penyusunan laporan proyek akhir.</p>
+            </a>
+        </div>
+    </section>
+
+    {{-- 3C. Pengajar & Bidang Riset (Kartu Foto Membulat) --}}
+    <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 md:py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ink dark:text-night-ink tracking-[-0.03em]">
+                    Pengajar &amp; Bidang Riset
+                </h2>
+                <p class="mt-2 text-base text-ink-muted dark:text-night-muted">
+                    Sebagian dosen yang tercatat dalam direktori program studi.
+                </p>
+            </div>
+            <x-button :href="route('homepage.dosen')" variant="secondary">Direktori Lengkap</x-button>
+        </div>
+
+        @if($dosensPreview->isEmpty())
+            <x-empty-state title="Data dosen belum tersedia" icon="users" />
+        @else
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                @foreach($dosensPreview as $dosen)
+                    @php
+                        $fotoExists = $dosen->foto && is_file(public_path('storage/' . $dosen->foto));
+                        $publicImgFallback = $dosen->foto ? 'images/' . basename($dosen->foto) : null;
+                        $hasFallbackImg = $publicImgFallback && is_file(public_path($publicImgFallback));
+                        $initials = collect(explode(' ', preg_replace('/[^A-Za-z\s]/', '', $dosen->nama)))
+                            ->filter(fn ($w) => strlen($w) > 1 && !in_array(strtolower($w), ['dr', 'dra', 'ir', 'prof', 'ss', 'msi', 'mkom', 'mt', 'mds', 'ma', 'skom', 'sst']))
+                            ->take(2)
+                            ->map(fn ($w) => strtoupper(substr($w, 0, 1)))
+                            ->implode('') ?: 'DS';
+                    @endphp
+                    <a href="{{ route('homepage.dosen') }}" class="group block">
+                        <div class="aspect-square rounded-[28px] bg-soft dark:bg-night-surface overflow-hidden border border-rule dark:border-night-rule">
+                            @if($fotoExists)
+                                <img src="{{ asset('storage/' . $dosen->foto) }}" alt="Foto {{ $dosen->nama }}" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300">
+                            @elseif($hasFallbackImg)
+                                <img src="{{ asset($publicImgFallback) }}" alt="Foto {{ $dosen->nama }}" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300">
+                            @else
+                                <div class="w-full h-full flex items-center justify-center font-display text-4xl font-extrabold text-ink dark:text-night-ink">
+                                    {{ $initials }}
+                                </div>
+                            @endif
+                        </div>
+                        <h3 class="font-display font-bold text-base text-ink dark:text-night-ink mt-4 leading-snug group-hover:text-ipb dark:group-hover:text-[#8FB0FF]">
+                            {{ $dosen->nama }}
+                        </h3>
+                        @if($dosen->research_interest)
+                            <p class="text-sm text-ink-muted dark:text-night-muted mt-1 leading-relaxed">{{ $dosen->research_interest }}</p>
+                        @endif
+                    </a>
                 @endforeach
             </div>
-        </div>
-    </div>
-            
-    {{-- BAGIAN KARYA MAHASISWA --}}
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
-        <div class="text-center mb-14">
-            <span class="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest bg-indigo-50 dark:bg-indigo-950/40 px-4 py-1.5 rounded-full border border-indigo-100 dark:border-indigo-900/30 mb-4">
-                <i class="bi bi-collection"></i>
-                Karya Terbaru
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">Kumpulan Karya Mahasiswa<br class="hidden sm:block"/>Teknologi Rekayasa Perangkat Lunak</h2>
-            <div class="w-24 h-1.5 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full mx-auto mt-6"></div>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            @foreach ($karyas as $karya)
-            <div class="karya-card bg-white dark:bg-gray-800 rounded-2xl shadow-sm overflow-hidden flex flex-col group border border-gray-100 dark:border-gray-700 fade-in-up">
-                <div class="relative overflow-hidden h-56 bg-gray-200 dark:bg-gray-700" :class="loaded ? '' : 'animate-pulse'" x-data="{ loaded: false }" x-init="if ($refs.img && $refs.img.complete) loaded = true">
-                    <img x-ref="img" src="{{ $karya->preview_karya ? asset('storage/' . $karya->preview_karya) : 'https://placehold.co/600x400/333/white?text=Aplikasi+1' }}" 
-                         class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110" 
-                         loading="lazy"
-                         @load="loaded = true"
-                         :class="loaded ? 'opacity-100' : 'opacity-0'"
-                         alt="Karya Mahasiswa">
-                    {{-- Overlay gradient on hover --}}
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    <div class="absolute top-4 left-4">
-                        <span class="px-3 py-1.5 bg-indigo-600/90 backdrop-blur-sm text-white text-xs font-bold rounded-full shadow-lg">{{ $karya->kategori }}</span>
-                    </div>
-                </div>
-                
-                <div class="p-6 flex flex-col flex-grow">
-                    <h5 class="text-xl font-bold text-gray-900 dark:text-white mb-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{{ $karya->judul }}</h5>
-                    <h6 class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-4">{{ $karya->tim_pembuat }}</h6>
-                    
-                    <div class="flex items-center text-yellow-400 mb-6">
-                        @php
-                            $avgRating = $karya->reviews->avg('rating') ?? 0;
-                            $reviewCount = $karya->reviews->count();
-                        @endphp
-                        
-                        @for ($i = 1; $i <= 5; $i++)
-                            @if ($i <= floor($avgRating))
-                                <i class="bi bi-star-fill"></i>
-                            @elseif ($i <= ceil($avgRating) && $avgRating - floor($avgRating) >= 0.5)
-                                <i class="bi bi-star-half"></i>
-                            @else
-                                <i class="bi bi-star text-gray-300 dark:text-gray-600"></i>
-                            @endif
-                        @endfor
-                        <span class="ml-2 text-sm text-gray-500 dark:text-gray-400 font-medium">
-                            {{ number_format($avgRating, 1) }} ({{ $reviewCount }})
-                        </span>
-                    </div>
-                    
-                    <div class="mt-auto">
-                        <a href="{{ route('karya.public.show', $karya->id) }}" class="inline-flex justify-center items-center w-full px-4 py-2.5 bg-indigo-50 dark:bg-gray-700 text-indigo-600 dark:text-indigo-300 font-semibold rounded-xl hover:bg-indigo-100 dark:hover:bg-gray-600 transition-all group/btn">
-                            Selengkapnya
-                            <i class="bi bi-arrow-right ml-2 group-hover/btn:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
+        @endif
+    </section>
+
+    {{-- 3D. Berita & Pengumuman (Daftar Editorial) --}}
+    <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 pb-16 md:pt-12 md:pb-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 register-heading mb-4">
+            <div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ink dark:text-night-ink tracking-[-0.03em]">
+                    Berita &amp; Pengumuman
+                </h2>
+                <p class="mt-2 text-base text-ink-muted dark:text-night-muted">
+                    Catatan kegiatan dan pembaruan terbaru dari program studi.
+                </p>
             </div>
-            @endforeach
+            <x-button :href="route('berita.user')" variant="secondary">Semua Berita</x-button>
         </div>
 
-        <div class="mt-14 flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
-            <a href="{{ route('karya.public') }}" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white font-bold rounded-xl hover:from-indigo-700 hover:to-indigo-800 shadow-lg hover:shadow-xl transition-all text-center hover:-translate-y-0.5 ripple">
-                <i class="bi bi-search mr-2"></i>Cari Karya Lainnya
-            </a>
-            <a href="{{ route('unggah') }}" class="w-full sm:w-auto px-8 py-4 bg-white dark:bg-gray-800 text-indigo-600 dark:text-indigo-400 font-bold rounded-xl border-2 border-indigo-200 dark:border-gray-700 hover:border-indigo-500 dark:hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-gray-700 shadow-sm transition-all text-center hover:-translate-y-0.5">
-                <i class="bi bi-upload mr-2"></i>Unggah Karya
-            </a>
-        </div>
-    </div>
-    
-    {{-- BAGIAN BERITA --}}
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
-        <div class="bg-white dark:bg-gray-800 rounded-3xl p-8 sm:p-12 shadow-sm border border-gray-100 dark:border-gray-700 relative overflow-hidden">
-            {{-- Decorative --}}
-            <div class="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-indigo-50 dark:from-indigo-950/20 to-transparent rounded-bl-full"></div>
-            
-            <div class="text-center mb-12 relative z-10">
-                <span class="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest bg-indigo-50 dark:bg-indigo-950/40 px-4 py-1.5 rounded-full border border-indigo-100 dark:border-indigo-900/30 mb-4">
-                    <i class="bi bi-newspaper"></i>
-                    Informasi Terkini
-                </span>
-                <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">Berita TPL Sekolah Vokasi IPB University</h2>
-            </div>
-
-            <div class="max-w-4xl mx-auto space-y-6 relative z-10">
-                @foreach ($beritas as $berita)
-                <div class="bg-gray-50 dark:bg-gray-900/50 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 dark:border-gray-800 fade-in-up group">
-                    <div class="flex flex-col sm:flex-row">
-                        <div class="sm:w-1/3 overflow-hidden">
-                            <a href="{{ route('berita.show', $berita->id) }}" class="block h-full relative bg-gray-200 dark:bg-gray-700" :class="loaded ? '' : 'animate-pulse'" x-data="{ loaded: false }" x-init="if ($refs.img && $refs.img.complete) loaded = true">
-                                <img x-ref="img" src="{{ asset('storage/' . $berita->gambar ) }}" 
-                                     class="w-full h-48 sm:h-full object-cover transition-all duration-500 group-hover:scale-105" 
-                                     loading="lazy"
-                                     @load="loaded = true"
-                                     :class="loaded ? 'opacity-100' : 'opacity-0'"
-                                     alt="{{ $berita->judul }}">
-                            </a>
+        @if($beritas->isEmpty())
+            <x-empty-state
+                title="Belum ada berita diterbitkan"
+                description="Informasi kegiatan program studi akan muncul di halaman ini."
+                icon="book" />
+        @else
+            <div class="divide-y divide-rule dark:divide-night-rule">
+                @foreach($beritas as $berita)
+                    @php
+                        $tgl = $berita->tanggal_publikasi ?? $berita->created_at;
+                    @endphp
+                    <article class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start group">
+                        <div class="md:col-span-3 font-mono text-xs text-ink-muted dark:text-night-muted tabular pt-1">
+                            {{ $tgl ? \Carbon\Carbon::parse($tgl)->translatedFormat('d F Y') : '-' }}
                         </div>
-
-                        <div class="sm:w-2/3 p-6 sm:p-8 flex flex-col justify-center">
-                            <h5 class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                <a href="{{ route('berita.show', $berita->id) }}">
+                        <div class="md:col-span-7">
+                            <h3 class="font-display font-bold text-xl text-ink dark:text-night-ink leading-snug">
+                                <a href="{{ route('berita.show', $berita->id) }}" class="group-hover:text-ipb dark:group-hover:text-[#8FB0FF]">
                                     {{ $berita->judul }}
                                 </a>
-                            </h5>
-
-                            <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-3 leading-relaxed">
-                                {{ Str::limit($berita->isi, 120) }}
+                            </h3>
+                            <p class="text-sm text-ink-muted dark:text-night-muted mt-2 leading-relaxed">
+                                {{ Str::limit(strip_tags($berita->isi), 165) }}
                             </p>
-
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center text-sm text-gray-500 dark:text-gray-500 font-medium">
-                                    <i class="bi bi-calendar3 mr-2 text-indigo-400"></i>
-                                    {{ \Carbon\Carbon::parse($berita->created_at)->translatedFormat('d F Y') }}
-                                </div>
-                                <a href="{{ route('berita.show', $berita->id) }}" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 transition-colors flex items-center gap-1">
-                                    Baca <i class="bi bi-arrow-right"></i>
-                                </a>
-                            </div>
                         </div>
-                    </div>
-                </div>
+                        <div class="md:col-span-2 md:text-right pt-1">
+                            <a href="{{ route('berita.show', $berita->id) }}" class="inline-flex items-center px-4 min-h-[38px] rounded-full border border-rule dark:border-night-rule text-xs font-bold text-ink dark:text-night-ink hover:border-ink hover:bg-soft dark:hover:bg-night-surface transition-colors">
+                                Baca
+                            </a>
+                        </div>
+                    </article>
                 @endforeach
             </div>
-        </div>
-    </div>
+        @endif
 
-    {{-- BAGIAN PMB (Penerimaan Mahasiswa Baru) --}}
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 fade-in-up">
-        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-indigo-900 via-indigo-800 to-purple-900 p-10 sm:p-16 text-center text-white shadow-2xl">
-            <!-- Decorative Elements -->
-            <div class="absolute -top-24 -right-24 w-64 h-64 bg-white opacity-[0.06] rounded-full blur-2xl animate-blob"></div>
-            <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-white opacity-[0.06] rounded-full blur-2xl animate-blob animation-delay-2000"></div>
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
-            
-            <div class="relative z-10 max-w-2xl mx-auto">
-                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest bg-white/10 backdrop-blur-sm px-4 py-1.5 rounded-full border border-white/10 mb-6">
-                    <i class="bi bi-mortarboard-fill"></i>
-                    Penerimaan Mahasiswa Baru
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold mb-4 leading-tight">Bergabunglah Bersama TRPL<br class="hidden sm:block"/> Sekolah Vokasi IPB University</h2>
-                <p class="text-lg sm:text-xl text-indigo-100/90 mb-10 leading-relaxed">
-                    Jadilah bagian dari generasi inovator digital. Dapatkan pendidikan vokasi terbaik di bidang rekayasa perangkat lunak.
-                </p>
-                <a href="https://admisi.ipb.ac.id" target="_blank" class="inline-flex items-center justify-center px-8 py-4 bg-white text-indigo-700 font-extrabold rounded-2xl hover:bg-gray-50 hover:scale-105 transition-all shadow-lg text-lg ripple">
-                    Informasi Pendaftaran <i class="bi bi-arrow-right ml-3 text-xl"></i>
-                </a>
+        {{-- Akses Cepat Agenda, Dokumen, FAQ --}}
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a href="{{ route('agenda') }}" class="rounded-2xl bg-soft dark:bg-night-surface border border-rule dark:border-night-rule p-6 hover:border-ipb transition-colors group">
+                <span class="font-mono text-xs text-sv dark:text-sv-dark font-medium">01 · Agenda</span>
+                <h3 class="font-display font-bold text-lg text-ink dark:text-night-ink mt-1.5 group-hover:text-ipb dark:group-hover:text-[#8FB0FF]">Jadwal Kegiatan</h3>
+                <p class="text-sm text-ink-muted dark:text-night-muted mt-1">Lihat daftar agenda mendatang program studi.</p>
+            </a>
+            <a href="{{ route('dokumen') }}" class="rounded-2xl bg-soft dark:bg-night-surface border border-rule dark:border-night-rule p-6 hover:border-ipb transition-colors group">
+                <span class="font-mono text-xs text-sv dark:text-sv-dark font-medium">02 · Dokumen</span>
+                <h3 class="font-display font-bold text-lg text-ink dark:text-night-ink mt-1.5 group-hover:text-ipb dark:group-hover:text-[#8FB0FF]">Tabel Unduhan Akademik</h3>
+                <p class="text-sm text-ink-muted dark:text-night-muted mt-1">Pedoman, RPS, dan formulir perkuliahan.</p>
+            </a>
+            <a href="{{ route('faq') }}" class="rounded-2xl bg-soft dark:bg-night-surface border border-rule dark:border-night-rule p-6 hover:border-ipb transition-colors group">
+                <span class="font-mono text-xs text-sv dark:text-sv-dark font-medium">03 · FAQ</span>
+                <h3 class="font-display font-bold text-lg text-ink dark:text-night-ink mt-1.5 group-hover:text-ipb dark:group-hover:text-[#8FB0FF]">Pertanyaan Umum</h3>
+                <p class="text-sm text-ink-muted dark:text-night-muted mt-1">Ringkasan seputar D4 TRPL dan unggah karya.</p>
+            </a>
+        </div>
+    </section>
+</div>
+
+{{-- 4. BAND KARYA MAHASISWA: KARTU TWO-TONE BERTINGKAT DI #101820 (REFERENSI GOJEK) --}}
+<section class="bg-go-dark text-white py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.12] tracking-[-0.03em] text-white">
+                Karya Mahasiswa Terpublikasi
+            </h2>
+            <p class="mt-3 text-base text-white/75">
+                Proyek perangkat lunak, IoT, dan desain yang telah melalui kurasi pengelola portal.
+            </p>
+        </div>
+
+        @if($karyas->isEmpty())
+            <div class="rounded-[24px] bg-go-slate border border-white/15 p-10 text-center">
+                <p class="text-white/80 text-base">Belum ada karya yang dipublikasikan.</p>
+                <div class="mt-5">
+                    <x-button :href="route('unggah')" variant="primary">Ajukan Karya Pertama</x-button>
+                </div>
             </div>
+        @else
+            @php
+                $tones = [
+                    ['outer' => 'bg-ipb-deep', 'inner' => 'bg-ipb'],
+                    ['outer' => 'bg-sv-deep', 'inner' => 'bg-sv'],
+                    ['outer' => 'bg-ocean-deep', 'inner' => 'bg-ocean'],
+                    ['outer' => 'bg-[#1D2736]', 'inner' => 'bg-[#2C3B50]'],
+                ];
+            @endphp
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                @foreach($karyas as $idx => $item)
+                    @php
+                        $tone = $tones[$idx % count($tones)];
+                        $hasImg = $item->preview_karya && is_file(public_path('storage/' . $item->preview_karya));
+                    @endphp
+                    <a href="{{ route('karya.public.show', $item->id) }}"
+                       class="{{ $tone['outer'] }} rounded-[24px] flex flex-col overflow-hidden group transition-transform duration-200 hover:-translate-y-1">
+                        <div class="{{ $tone['inner'] }} rounded-[22px] aspect-[4/3] overflow-hidden flex flex-col justify-between p-5">
+                            @if($hasImg)
+                                <img src="{{ asset('storage/' . $item->preview_karya) }}"
+                                     alt="{{ $item->judul }}"
+                                     class="w-full h-full object-cover rounded-[14px]">
+                            @else
+                                <div class="flex items-center justify-between gap-2 font-mono text-xs text-white/85 tabular">
+                                    <span>#{{ sprintf('%02d', $idx + 1) }}</span>
+                                    <span>{{ $item->tahun }}</span>
+                                </div>
+                                <div>
+                                    <p class="font-display font-extrabold text-2xl text-white leading-tight">{{ $item->kategori }}</p>
+                                    <p class="font-mono text-[11px] text-white/75 mt-1.5">Pratinjau gambar belum diunggah</p>
+                                </div>
+                            @endif
+                        </div>
+                        <div class="px-5 py-4">
+                            <h3 class="font-display font-bold text-base text-white leading-snug truncate group-hover:underline underline-offset-4">
+                                {{ $item->judul }}
+                            </h3>
+                            <p class="text-xs text-white/75 mt-1 truncate">{{ $item->tim_pembuat }}</p>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        @endif
+
+        <div class="mt-12 flex flex-wrap items-center justify-center gap-3">
+            <x-button :href="route('karya.public')" variant="primary">Lihat Semua Karya</x-button>
+            <x-button :href="route('unggah')" variant="outline-light">Unggah Karya</x-button>
         </div>
     </div>
+</section>
 
+{{-- 5. PITA PENUTUP PENDAFTARAN & KONTAK (#182430, REFERENSI GOJEK SECTION-12) --}}
+<section class="bg-go-slate text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 md:py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-2xl">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-[1.12] tracking-[-0.03em]">
+                Siap kuliah di D4 TRPL atau berkolaborasi dengan kami?
+            </h2>
+            <p class="mt-4 text-base text-white/75 leading-relaxed">
+                Pelajari alur penerimaan resmi melalui Admisi IPB University atau hubungi pengelola program studi untuk kerja sama industri dan informasi akademik.
+            </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+            <x-button :href="route('pendaftaran')" variant="white">Info Pendaftaran</x-button>
+            <x-button :href="route('kontak')" variant="outline-light">Hubungi Prodi</x-button>
+        </div>
+    </div>
 </section>
 @endsection

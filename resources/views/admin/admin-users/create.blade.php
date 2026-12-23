@@ -9,7 +9,7 @@
         <p class="page-subtitle">Berikan akses administrator ke sistem</p>
     </div>
     <a href="{{ route('admin.list') }}" class="btn btn-secondary">
-        <i data-feather="arrow-left"></i> Kembali
+        <x-icon name="arrow-left" style="width: 16px; height: 16px;" /> Kembali
     </a>
 </div>
 
@@ -44,7 +44,7 @@
 
         <div class="action-group">
             <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
-                <i data-feather="save"></i> Simpan Admin
+                <x-icon name="check" style="width: 16px; height: 16px;" /> Simpan Admin
             </button>
         </div>
     </form>

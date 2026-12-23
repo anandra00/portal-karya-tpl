@@ -1,126 +1,154 @@
 @extends('layouts.app')
 
-@section('title', 'Dosen')
-
-
+@section('title', 'Direktori Dosen - TRPL SV IPB')
 
 @section('hero')
-@include('partials.hero', [
-    'title' => 'Direktori Dosen',
-    'subtitle' => 'Daftar Pengajar & Staf Akademik TRPL Sekolah Vokasi IPB University'
-])
+<x-page-header
+    title="Direktori Dosen"
+    subtitle="Cari pengajar berdasarkan nama atau bidang riset."
+    :code="sprintf('%02d DOSEN TERDATA', count($dosens))" />
 @endsection
 
 @section('content')
-<main class="py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-300"
-      x-data="{ 
-          searchQuery: '',
-          filterDosen(nama, prodi) {
-              if (!this.searchQuery) return true;
-              const q = this.searchQuery.toLowerCase().trim();
-              return nama.toLowerCase().includes(q) || prodi.toLowerCase().includes(q);
-          },
-          checkEmptyGrid() {
-              setTimeout(() => {
-                  const cards = document.querySelectorAll('.dosen-card');
-                  let visibleCount = 0;
-                  cards.forEach(card => {
-                      if (card.style.display !== 'none') visibleCount++;
-                  });
-                  const noResults = document.getElementById('no-dosen-results');
-                  if (noResults) {
-                      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-                  }
-              }, 50);
-          },
-          init() {
-              this.$watch('searchQuery', () => this.checkEmptyGrid());
-              this.checkEmptyGrid();
-          }
-      }">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+@php
+    $dosenRows = $dosens->map(function ($d) {
+        $fotoUrl = null;
+        if ($d->foto && is_file(public_path('storage/' . $d->foto))) {
+            $fotoUrl = asset('storage/' . $d->foto);
+        } elseif ($d->foto && is_file(public_path('images/' . basename($d->foto)))) {
+            $fotoUrl = asset('images/' . basename($d->foto));
+        }
 
-        <div class="text-center mb-16">
-            <span class="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest bg-indigo-50 dark:bg-indigo-950/40 px-4 py-1.5 rounded-full border border-indigo-100 dark:border-indigo-900/30 mb-4">
-                <i class="bi bi-mortarboard-fill"></i>
-                Tenaga Pengajar
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">Dosen Teknologi Rekayasa Perangkat Lunak<br class="hidden sm:block"/> Sekolah Vokasi IPB University</h2>
-            <div class="w-24 h-1.5 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full mx-auto mt-6"></div>
-        </div>
+        $initials = collect(explode(' ', preg_replace('/[^A-Za-z\s]/', '', $d->nama)))
+            ->filter(fn ($w) => strlen($w) > 1 && !in_array(strtolower($w), ['dr', 'dra', 'ir', 'prof', 'ss', 'msi', 'mkom', 'mt', 'mds', 'ma', 'skom', 'sst']))
+            ->take(2)
+            ->map(fn ($w) => strtoupper(substr($w, 0, 1)))
+            ->implode('') ?: 'DS';
 
-        {{-- Live Search Box --}}
-        <div class="max-w-md mx-auto mb-14 fade-in-up">
-            <div class="relative flex items-center group">
-                <span class="absolute left-5 text-gray-400 dark:text-gray-500 group-focus-within:text-indigo-500 transition-colors">
-                    <i class="bi bi-search text-lg"></i>
-                </span>
-                <input type="text" 
-                       x-model="searchQuery"
-                       class="w-full pl-14 pr-4 py-4 rounded-2xl border border-gray-200/80 dark:border-gray-700 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm focus:shadow-[0_0_30px_rgba(99,102,241,0.12)] transition-all text-sm font-medium outline-none" 
-                       placeholder="Cari dosen berdasarkan nama atau prodi...">
+        return [
+            'id' => $d->id,
+            'nama' => $d->nama,
+            'prodi' => $d->prodi,
+            'research_interest' => (string) ($d->research_interest ?? ''),
+            'tags' => collect(explode(',', (string) ($d->research_interest ?? '')))
+                ->map(fn ($t) => trim($t))
+                ->filter()
+                ->values()
+                ->all(),
+            'fotoUrl' => $fotoUrl,
+            'initials' => $initials,
+        ];
+    })->values();
+@endphp
+
+<script type="application/json" id="dosen-rows-data">@json($dosenRows)</script>
+<div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 md:py-16"
+     x-data="{
+         query: '',
+         topic: '',
+         items: JSON.parse(document.getElementById('dosen-rows-data').textContent || '[]'),
+         get filtered() {
+             const q = this.query.toLowerCase().trim();
+             const t = this.topic.toLowerCase().trim();
+             return this.items.filter((d) => {
+                 const matchQ = !q ||
+                     d.nama.toLowerCase().includes(q) ||
+                     d.prodi.toLowerCase().includes(q) ||
+                     d.research_interest.toLowerCase().includes(q);
+                 const matchT = !t || d.tags.some((tag) => tag.toLowerCase() === t);
+                 return matchQ && matchT;
+             });
+         },
+         reset() {
+             this.query = '';
+             this.topic = '';
+         }
+     }">
+
+    {{-- Bilah Cari & Filter Topik --}}
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pb-8 border-b border-rule dark:border-night-rule">
+        <div class="md:col-span-6">
+            <label for="dosen-search" class="block text-xs font-mono text-ink-muted dark:text-night-muted mb-1.5">Cari nama atau bidang riset</label>
+            <div class="relative">
+                <x-icon name="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted dark:text-night-muted pointer-events-none" />
+                <input id="dosen-search"
+                       type="search"
+                       x-model="query"
+                       placeholder="Misalnya: keamanan, UI/UX, machine learning..."
+                       class="w-full min-h-[44px] pl-10 pr-4 bg-white dark:bg-night-surface border border-rule dark:border-night-rule rounded-sm text-sm text-ink dark:text-night-ink placeholder:text-ink-muted/70 focus:border-ipb focus:ring-ipb">
             </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            @foreach ($dosens as $dosen)
-                <div class="dosen-card bg-white dark:bg-gray-800 rounded-2xl shadow-sm overflow-hidden flex flex-col items-center p-8 border border-gray-100 dark:border-gray-700 group fade-in-up glow-ring"
-                     x-show="filterDosen('{{ addslashes($dosen->nama) }}', '{{ addslashes($dosen->prodi) }}')">
-                    
-                    {{-- Gradient ring photo --}}
-                    <div class="relative w-32 h-32 mb-6" x-data="{ loaded: false }" x-init="if ($refs.img && $refs.img.complete) loaded = true">
-                        {{-- Animated gradient ring --}}
-                        <div class="absolute -inset-1.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full opacity-0 group-hover:opacity-70 transition-opacity duration-500 blur-sm animate-spin-slow"></div>
-                        <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                        
-                        <div class="relative w-full h-full rounded-full overflow-hidden bg-gray-200 dark:bg-gray-700 ring-3 ring-white dark:ring-gray-800" :class="loaded ? '' : 'animate-pulse'">
-                            @if ($dosen->foto)
-                                <img x-ref="img" src="{{ asset('storage/' . $dosen->foto) }}" 
-                                     class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110"
-                                     loading="lazy"
-                                     @load="loaded = true"
-                                     :class="loaded ? 'opacity-100' : 'opacity-0'"
-                                     alt="Foto {{ $dosen->nama }}">
-                            @else
-                                <img src="{{ asset('images/default-user.png') }}"
-                                     class="w-full h-full object-cover transition-all duration-300 group-hover:scale-105"
-                                     x-init="loaded = true"
-                                     alt="Default Foto">
-                            @endif
-                        </div>
-                    </div>
-
-                    <h5 class="text-lg font-bold text-gray-900 dark:text-white text-center mb-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{{ $dosen->nama }}</h5>
-                    <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-center mb-5">{{ $dosen->prodi }}</p>
-
-                    @if($dosen->research_interest)
-                        <div class="flex flex-wrap gap-1.5 justify-center mb-6 max-w-[220px]">
-                            @foreach(explode(',', $dosen->research_interest) as $interest)
-                                <span class="px-2.5 py-0.5 text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-full border border-indigo-100 dark:border-indigo-900/30 whitespace-nowrap transition-colors group-hover:bg-indigo-100 dark:group-hover:bg-indigo-900/60">
-                                    {{ trim($interest) }}
-                                </span>
-                            @endforeach
-                        </div>
-                    @endif
-
-                    <span class="mt-auto inline-flex items-center gap-1.5 px-4 py-1.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider rounded-full border border-emerald-100 dark:border-emerald-800/50">
-                        <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
-                        {{ $dosen->status ?? 'Aktif' }}
-                    </span>
-                    
-                </div>
-            @endforeach
-
-            {{-- Dynamic No Results Message --}}
-            <div class="col-span-full" id="no-dosen-results" style="display: none;">
-                <div class="text-center py-16 bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700">
-                    <i class="bi bi-person-x text-5xl text-gray-300 dark:text-gray-600 mb-4 block"></i>
-                    <h3 class="text-lg font-bold text-gray-700 dark:text-gray-300">Tidak ada dosen ditemukan</h3>
-                    <p class="text-gray-500 dark:text-gray-400 mt-2">Coba gunakan kata kunci pencarian yang lain.</p>
-                </div>
-            </div>
+        <div class="md:col-span-4">
+            <label for="dosen-topic" class="block text-xs font-mono text-ink-muted dark:text-night-muted mb-1.5">Bidang keahlian</label>
+            <select id="dosen-topic"
+                    x-model="topic"
+                    class="w-full min-h-[44px] px-3 bg-white dark:bg-night-surface border border-rule dark:border-night-rule rounded-sm text-sm text-ink dark:text-night-ink focus:border-ipb focus:ring-ipb">
+                <option value="">Semua bidang</option>
+                @foreach($interests as $interest)
+                    <option value="{{ $interest }}">{{ $interest }}</option>
+                @endforeach
+            </select>
         </div>
 
+        <div class="md:col-span-2 flex items-end">
+            <button type="button"
+                    @click="reset()"
+                    x-show="query || topic"
+                    x-cloak
+                    class="w-full min-h-[44px] px-4 border border-rule dark:border-night-rule bg-white dark:bg-night-surface text-sm font-medium text-ink dark:text-night-ink hover:border-ink rounded-sm">
+                Reset filter
+            </button>
+        </div>
     </div>
-</main>
+
+    <div class="py-4 text-xs font-mono text-ink-muted dark:text-night-muted tabular">
+        Menampilkan <span x-text="filtered.length"></span> dari {{ count($dosens) }} dosen.
+    </div>
+
+    {{-- Direktori Baris (Mudah Dipindai) --}}
+    <div x-show="filtered.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <template x-for="dosen in filtered" :key="dosen.id">
+            <article class="rounded-[24px] bg-soft dark:bg-night-surface border border-rule dark:border-night-rule p-5 flex items-start gap-4 hover:border-ipb transition-colors">
+                <div class="w-20 h-24 rounded-2xl bg-white dark:bg-night-canvas border border-rule dark:border-night-rule overflow-hidden shrink-0">
+                    <template x-if="dosen.fotoUrl">
+                        <img :src="dosen.fotoUrl" :alt="'Foto ' + dosen.nama" class="w-full h-full object-cover object-top">
+                    </template>
+                    <template x-if="!dosen.fotoUrl">
+                        <div class="w-full h-full flex items-center justify-center font-display font-extrabold text-lg text-ink dark:text-night-ink" x-text="dosen.initials"></div>
+                    </template>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <h2 class="font-display font-bold text-base text-ink dark:text-night-ink leading-snug" x-text="dosen.nama"></h2>
+                    <p class="text-xs text-ink-muted dark:text-night-muted mt-0.5" x-text="dosen.prodi"></p>
+                    <div class="flex flex-wrap gap-1.5 mt-3">
+                        <template x-if="dosen.tags.length === 0">
+                            <span class="text-xs text-ink-muted dark:text-night-muted">[PERLU DIISI]</span>
+                        </template>
+                        <template x-for="tag in dosen.tags" :key="tag">
+                            <button type="button"
+                                    @click="topic = tag"
+                                    class="px-2.5 py-1 text-[11px] font-medium rounded-full bg-white dark:bg-night-canvas border border-rule dark:border-night-rule text-ink dark:text-night-ink hover:border-sv hover:text-sv transition-colors"
+                                    x-text="tag"></button>
+                        </template>
+                    </div>
+                </div>
+            </article>
+        </template>
+    </div>
+
+    <div x-show="filtered.length === 0" x-cloak class="mt-4">
+        <x-empty-state
+            title="Tidak ada dosen yang cocok"
+            description="Coba kata kunci lain atau hapus filter bidang keahlian."
+            icon="users" />
+        <div class="text-center mt-4">
+            <x-button type="button" variant="secondary" @click="reset()">Tampilkan Semua Dosen</x-button>
+        </div>
+    </div>
+
+    <p class="mt-8 text-xs text-ink-muted dark:text-night-muted">
+        Catatan: Alamat email akademik, NIP, dan tautan publikasi dosen ditandai [PERLU DIISI] hingga kolom data tersedia di basis data program studi.
+    </p>
+</div>
 @endsection

@@ -1,146 +1,66 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Atur Ulang Kata Sandi | Portal Karya Teknologi RPL - SV IPB</title>
-  
-  {{-- Favicon TPL --}}
-  <link rel="icon" type="image/png" href="{{ asset('images/logo_TPL.png') }}">
-  
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ asset('css/admin/login.css') }}">
-
-  {{-- Dark Mode Init (Prevent Flash) --}}
-  <script>
-      if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-      } else {
-          document.documentElement.classList.remove('dark');
-      }
-  </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kata Sandi Baru - Portal TRPL SV IPB</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logotpl.png') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
-  <!-- Animated Background Orbs -->
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
+<body class="bg-paper text-ink min-h-screen flex flex-col">
+    <header class="border-b border-rule px-5 sm:px-8 h-[72px] flex items-center justify-between">
+        <a href="{{ route('home') }}" class="flex items-center gap-3">
+            <img src="{{ asset('images/logotpl.png') }}" alt="Logo TRPL" class="w-8 h-8 object-contain">
+            <span class="font-bold text-sm text-ink">TRPL SV IPB</span>
+        </a>
+    </header>
 
-  <div class="login-container animate-fade-in-up">
+    <main class="flex-1 flex items-center justify-center px-5 py-12">
+        <div class="w-full max-w-md bg-white border border-rule p-6 sm:p-8" x-data="{ s1: false, s2: false }">
+            <h1 class="font-serif font-bold text-2xl text-ink">Buat Kata Sandi Baru</h1>
+            <p class="text-sm text-ink-muted mt-1.5 mb-6">Minimal 12 karakter. Token API lama akan dicabut setelah pembaruan.</p>
 
-    <div class="left-panel">
-      <div class="logos">
-      </div>
-      <div class="welcome-text animate-stagger-1">
-        <h1>Selamat datang di...</h1>
-        <h2>Portal Karya Teknologi Rekayasa Perangkat Lunak</h2>
-        <p>Sekolah Vokasi IPB University</p>
-      </div>
-    </div>
+            @if($errors->any())
+                <div role="alert" class="mb-5 border border-[#B42318] bg-[#FEF3F2] px-4 py-3 text-sm text-[#7A271A]">
+                    <ul class="list-disc list-inside space-y-0.5">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
-    <div class="right-panel">
-      <div class="login-box animate-stagger-2">
-        <h2>Atur Ulang Kata Sandi</h2>
-        <p>Masukkan kata sandi baru Anda dan konfirmasikan untuk memperbarui.</p>
-        
-        <form action="{{ route('reset-password.submit', $token) }}" method="POST">
-          @csrf
-          @method('post')
+            <form action="{{ route('reset-password.submit', $token) }}" method="POST" class="space-y-4">
+                @csrf
+                <input type="hidden" name="email" value="{{ $email ?? request()->query('email', '') }}">
 
-          {{-- WAJIB ADA: Input Hidden Token --}}
-          <input type="hidden" name="token" value="{{ $token }}">
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-ink mb-1.5">Kata Sandi Baru</label>
+                    <div class="relative">
+                        <input id="password" :type="s1 ? 'text' : 'password'" name="password" required class="w-full min-h-[44px] pl-3.5 pr-12 bg-paper border border-rule rounded-sm text-sm text-ink focus:border-ipb focus:ring-ipb">
+                        <button type="button" @click="s1 = !s1" :aria-label="s1 ? 'Sembunyikan sandi' : 'Lihat sandi'" class="absolute right-0 top-0 bottom-0 w-11 inline-flex items-center justify-center text-ink-muted">
+                            <x-icon name="eye" x-show="!s1" class="w-4 h-4" />
+                            <x-icon name="eye-off" x-show="s1" x-cloak class="w-4 h-4" />
+                        </button>
+                    </div>
+                </div>
 
-          <div class="input-wrapper animate-stagger-3">
-            <label for="password">Kata Sandi Baru</label>
-            <div class="input-group">
-              <input type="password" id="password" name="password" placeholder="Masukkan kata sandi baru" required>
-              <button type="button" class="toggle-password" onclick="togglePassword('password', 'eye-icon-show-1', 'eye-icon-hide-1')" tabindex="-1" aria-label="Toggle password visibility">
-                <svg id="eye-icon-show-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: block;">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                </svg>
-                <svg id="eye-icon-hide-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: none;">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a10.05 10.05 0 011.533-3.033m3.03-3.03A9.922 9.922 0 0112 5c4.478 0 8.268 2.943 9.542 7a10.02 10.02 0 01-1.534 3.033m-3.03 3.03l-7.394-7.394m11.238 11.238l-7.394-7.394m11.238 11.238L3 3" />
-                </svg>
-              </button>
-            </div>
-          </div>
+                <div>
+                    <label for="password_confirmation" class="block text-sm font-semibold text-ink mb-1.5">Ulangi Kata Sandi Baru</label>
+                    <div class="relative">
+                        <input id="password_confirmation" :type="s2 ? 'text' : 'password'" name="password_confirmation" required class="w-full min-h-[44px] pl-3.5 pr-12 bg-paper border border-rule rounded-sm text-sm text-ink focus:border-ipb focus:ring-ipb">
+                        <button type="button" @click="s2 = !s2" :aria-label="s2 ? 'Sembunyikan konfirmasi sandi' : 'Lihat konfirmasi sandi'" class="absolute right-0 top-0 bottom-0 w-11 inline-flex items-center justify-center text-ink-muted">
+                            <x-icon name="eye" x-show="!s2" class="w-4 h-4" />
+                            <x-icon name="eye-off" x-show="s2" x-cloak class="w-4 h-4" />
+                        </button>
+                    </div>
+                </div>
 
-          <div class="input-wrapper animate-stagger-4">
-            <label for="password_confirmation">Konfirmasi Kata Sandi Baru</label>
-            <div class="input-group">
-              <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Ulangi kata sandi baru" required>
-              <button type="button" class="toggle-password" onclick="togglePassword('password_confirmation', 'eye-icon-show-2', 'eye-icon-hide-2')" tabindex="-1" aria-label="Toggle password visibility">
-                <svg id="eye-icon-show-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: block;">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                </svg>
-                <svg id="eye-icon-hide-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: none;">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a10.05 10.05 0 011.533-3.033m3.03-3.03A9.922 9.922 0 0112 5c4.478 0 8.268 2.943 9.542 7a10.02 10.02 0 01-1.534 3.033m-3.03 3.03l-7.394-7.394m11.238 11.238l-7.394-7.394m11.238 11.238L3 3" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <button class="login-btn animate-stagger-5" type="submit">Perbarui Kata Sandi</button>
-
-          <div class="links animate-stagger-6">
-            <p>Batal ganti password? <a href="{{ route('login') }}" class="signup">Masuk</a></p>
-          </div>
-
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function togglePassword(inputId, showIconId, hideIconId) {
-      const pass = document.getElementById(inputId);
-      const iconShow = document.getElementById(showIconId);
-      const iconHide = document.getElementById(hideIconId);
-
-      if (pass.type === "password") {
-        pass.type = "text";
-        iconShow.style.display = "none";
-        iconHide.style.display = "block";
-      } else {
-        pass.type = "password";
-        iconShow.style.display = "block";
-        iconHide.style.display = "none";
-      }
-    }
-  </script>
-
-  {{-- Script Notifikasi Error --}}
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  @if(session('error'))
-  <script>
-      Swal.fire({
-          icon: 'error',
-          title: 'Gagal',
-          text: '{{ session("error") }}',
-          confirmButtonColor: '#4F46E5',
-          background: 'rgba(255, 255, 255, 0.95)',
-          backdrop: `rgba(0,0,0,0.4)`
-      });
-  </script>
-  @endif
-
-  @if($errors->any())
-  <script>
-      Swal.fire({
-          icon: 'error',
-          title: 'Validasi Gagal',
-          html: `<ul style="text-align: left; margin: 0; padding-left: 1rem; font-size: 0.9rem;">
-              @foreach($errors->all() as $error)
-                  <li>{{ $error }}</li>
-              @endforeach
-          </ul>`,
-          confirmButtonColor: '#4F46E5',
-          background: 'rgba(255, 255, 255, 0.95)',
-          backdrop: `rgba(0,0,0,0.4)`
-      });
-  </script>
-  @endif
+                <button type="submit" class="w-full min-h-[44px] bg-ipb text-white font-semibold text-sm rounded-sm hover:bg-ipb-hover">
+                    Simpan Kata Sandi Baru
+                </button>
+            </form>
+        </div>
+    </main>
 </body>
 </html>

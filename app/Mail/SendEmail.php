@@ -3,7 +3,6 @@
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -14,44 +13,39 @@ class SendEmail extends Mailable
     use Queueable;
     use SerializesModels;
 
-    protected $resetLink;
+    public string $resetLink;
+    public string $recipientName;
+    public int $expiresMinutes;
+    public string $mailSubject;
 
-    /**
-     * Create a new message instance.
-     */
-    public function __construct($resetLink)
+    public function __construct(string $resetLink, string $recipientName = 'Pengguna', int $expiresMinutes = 60, string $mailSubject = 'Atur Ulang Kata Sandi - Portal TRPL SV IPB')
     {
-        $this->resetLink = $resetLink; // tambahkan ini
+        $this->resetLink = $resetLink;
+        $this->recipientName = $recipientName;
+        $this->expiresMinutes = $expiresMinutes;
+        $this->mailSubject = $mailSubject;
     }
 
-    /**
-     * Get the message envelope.
-     */
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Tes kirim email",
+            subject: $this->mailSubject,
         );
     }
 
-    /**
-     * Get the message content definition.
-     */
     public function content(): Content
     {
         return new Content(
-            view: 'forgot-password', // tambahkan ini
+            view: 'forgot-password',
             with: [
-                'resetLink' => $this->resetLink, 
+                'resetLink' => $this->resetLink,
+                'url' => $this->resetLink,
+                'name' => $this->recipientName,
+                'expires' => $this->expiresMinutes,
             ],
         );
     }
 
-    /**
-     * Get the attachments for the message.
-     *
-     * @return array<int, \Illuminate\Mail\Mailables\Attachment>
-     */
     public function attachments(): array
     {
         return [];

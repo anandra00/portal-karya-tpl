@@ -14,13 +14,20 @@
         background: none;
         border: none;
         padding: 0.75rem 0.5rem;
-        font-size: 1rem;
+        font-size: 0.95rem;
         font-weight: 600;
         color: var(--text-muted);
         cursor: pointer;
         position: relative;
         transition: var(--transition-fast);
-        outline: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+    }
+    .tab-button:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
     }
     .tab-button:hover {
         color: var(--primary);
@@ -56,33 +63,33 @@
 </div>
 
 <!-- Tabs Navigation -->
-<div class="tabs-container">
-    <button class="tab-button active" data-target="tab-users">
-        <i data-feather="users" style="width: 16px; height: 16px; margin-right: 4px; vertical-align: middle;"></i>
+<div class="tabs-container" role="tablist" aria-label="Data pengunjung">
+    <button type="button" role="tab" class="tab-button active" data-target="tab-users" aria-selected="true">
+        <x-icon name="users" style="width: 15px; height: 15px;" />
         Pengguna Terdaftar
     </button>
-    <button class="tab-button" data-target="tab-visitors">
-        <i data-feather="activity" style="width: 16px; height: 16px; margin-right: 4px; vertical-align: middle;"></i>
+    <button type="button" role="tab" class="tab-button" data-target="tab-visitors" aria-selected="false">
+        <x-icon name="activity" style="width: 15px; height: 15px;" />
         Log Kunjungan Website
     </button>
 </div>
 
 <!-- Tab 1: Pengguna Terdaftar -->
-<div id="tab-users" class="tab-content active">
+<div id="tab-users" class="tab-content active" role="tabpanel">
     <div class="page-header d-flex justify-content-between align-items-center" style="margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
         <div>
             <h2 style="font-size: 1.25rem; font-weight: 600; color: var(--text-main);">Daftar Pengguna</h2>
-            <p style="font-size: 0.9rem; color: var(--text-muted);">Semua pengguna yang terdaftar pada sistem Portal Prodi TPL</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Semua pengguna yang terdaftar pada sistem Portal Prodi TRPL</p>
         </div>
-        <a href="{{ route('pengunjung.export') }}" class="btn btn-success" style="padding: 0.5rem 1rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;">
-            <i data-feather="download" style="width: 18px; height: 18px;"></i> Export Excel
+        <a href="{{ route('pengunjung.export') }}" class="btn btn-primary" style="padding: 0.5rem 1rem; border-radius: 2px; display: inline-flex; align-items: center; gap: 6px;">
+            <x-icon name="download" style="width: 16px; height: 16px;" /> Export Excel
         </a>
     </div>
 
     <div class="table-container">
         <div class="table-header">
             <h3>Data Pengguna</h3>
-            <span class="badge badge-primary" style="background-color: rgba(79, 70, 229, 0.1); color: var(--primary);">Total: {{ count($users) }}</span>
+            <span style="display: inline-flex; align-items: center; padding: 0.25rem 0.65rem; border: 1px solid var(--border-color); border-radius: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--primary); background: var(--bg-main);">Total: {{ count($users) }}</span>
         </div>
         <div class="table-responsive">
             <table>
@@ -98,8 +105,7 @@
                     @forelse ($users as $user)
                         <tr>
                             <td>
-                                <img src="https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&background=random" 
-                                     alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                <span class="admin-avatar-init" aria-hidden="true">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
                             </td>
                             <td>
                                 <strong style="color: var(--text-main);">{{ $user->name }}</strong>
@@ -109,8 +115,8 @@
                             </td>
                             <td>
                                 <div style="display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 0.9rem;">
-                                    <i data-feather="clock" style="width: 14px; height: 14px;"></i>
-                                    {{ $user->created_at->format('d M Y, H:i') }}
+                                    <x-icon name="clock" style="width: 14px; height: 14px;" />
+                                    {{ $user->created_at ? $user->created_at->format('d M Y, H:i') : '-' }}
                                 </div>
                             </td>
                         </tr>
@@ -128,17 +134,17 @@
 </div>
 
 <!-- Tab 2: Log Kunjungan Website -->
-<div id="tab-visitors" class="tab-content">
+<div id="tab-visitors" class="tab-content" role="tabpanel">
     <div class="page-header d-flex justify-content-between align-items-center" style="margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
         <div>
             <h2 style="font-size: 1.25rem; font-weight: 600; color: var(--text-main);">Log Kunjungan Website</h2>
-            <p style="font-size: 0.9rem; color: var(--text-muted);">Riwayat akses halaman publik Portal Prodi TPL secara real-time</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Riwayat akses halaman publik Portal Prodi TRPL</p>
         </div>
-        
+
         <form action="{{ route('pengunjung.clear') }}" method="POST" class="delete-form" data-name="Seluruh Log Kunjungan Website">
             @csrf
-            <button type="submit" class="btn btn-danger" style="padding: 0.5rem 1rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;">
-                <i data-feather="trash-2" style="width: 18px; height: 18px;"></i> Hapus Semua Log
+            <button type="submit" class="btn btn-danger" style="padding: 0.5rem 1rem; border-radius: 2px; display: inline-flex; align-items: center; gap: 6px;">
+                <x-icon name="trash" style="width: 16px; height: 16px;" /> Hapus Semua Log
             </button>
         </form>
     </div>
@@ -146,7 +152,7 @@
     <div class="table-container">
         <div class="table-header">
             <h3>Log Lalu Lintas Pengunjung</h3>
-            <span class="badge badge-primary" style="background-color: rgba(79, 70, 229, 0.1); color: var(--primary);">Total: {{ $visitors->total() }} Kunjungan</span>
+            <span style="display: inline-flex; align-items: center; padding: 0.25rem 0.65rem; border: 1px solid var(--border-color); border-radius: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--primary); background: var(--bg-main);">Total: {{ $visitors->total() }} Kunjungan</span>
         </div>
         <div class="table-responsive">
             <table>
@@ -173,28 +179,11 @@
                             </td>
                             <td>
                                 <div style="display: flex; flex-direction: column; gap: 4px;">
-                                    <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.85rem;">
-                                        @if($v->browser === 'Chrome')
-                                            <i data-feather="chrome" style="width: 14px; height: 14px; color: var(--primary);"></i>
-                                        @elseif($v->browser === 'Firefox')
-                                            <i data-feather="firefox" style="width: 14px; height: 14px; color: var(--warning);"></i>
-                                        @elseif($v->browser === 'Safari')
-                                            <i data-feather="compass" style="width: 14px; height: 14px; color: var(--success);"></i>
-                                        @elseif($v->browser === 'Edge')
-                                            <i data-feather="activity" style="width: 14px; height: 14px; color: var(--info);"></i>
-                                        @else
-                                            <i data-feather="globe" style="width: 14px; height: 14px; color: var(--text-muted);"></i>
-                                        @endif
+                                    <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 0.85rem;">
+                                        <x-icon name="globe" style="width: 13px; height: 13px; color: var(--primary);" />
                                         <strong>{{ $v->browser }}</strong>
                                     </span>
-                                    <span style="font-size: 0.75rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px;">
-                                        @if($v->device === 'Mobile')
-                                            <i data-feather="smartphone" style="width: 12px; height: 12px;"></i>
-                                        @elseif($v->device === 'Tablet')
-                                            <i data-feather="tablet" style="width: 12px; height: 12px;"></i>
-                                        @else
-                                            <i data-feather="monitor" style="width: 12px; height: 12px;"></i>
-                                        @endif
+                                    <span style="font-size: 0.78rem; color: var(--text-muted);">
                                         {{ $v->device }}
                                     </span>
                                 </div>
@@ -216,8 +205,8 @@
                     @empty
                         <tr>
                             <td colspan="5" style="text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
-                                <i data-feather="activity" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
-                                <p style="margin: 0; font-size: 1.1rem;">Belum ada riwayat kunjungan.</p>
+                                <x-icon name="activity" style="width: 36px; height: 36px; margin: 0 auto 0.75rem;" />
+                                <p style="margin: 0; font-size: 1rem;">Belum ada riwayat kunjungan.</p>
                             </td>
                         </tr>
                     @endforelse
@@ -246,23 +235,14 @@
 
         function switchTab(tabId) {
             tabButtons.forEach(btn => {
-                if (btn.getAttribute('data-target') === tabId) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.remove('active');
-                }
+                const isActive = btn.getAttribute('data-target') === tabId;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
             });
 
             tabContents.forEach(content => {
-                if (content.id === tabId) {
-                    content.classList.add('active');
-                } else {
-                    content.classList.remove('active');
-                }
+                content.classList.toggle('active', content.id === tabId);
             });
-            
-            // Re-render Feather icons in the active tab to be safe
-            feather.replace();
         }
 
         tabButtons.forEach(btn => {
