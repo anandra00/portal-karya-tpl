@@ -7,8 +7,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     @php
-        $seoTitle = trim($__env->yieldContent('title', 'Portal TRPL - Sekolah Vokasi IPB University'));
-        $seoDesc = trim($__env->yieldContent('description', 'Portal resmi Program Studi Sarjana Terapan (D4) Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi IPB University: kurikulum, dosen, karya mahasiswa, dan berita.'));
+        $seoTitle = html_entity_decode(trim($__env->yieldContent('title', 'Portal TRPL - Sekolah Vokasi IPB University')), ENT_QUOTES, 'UTF-8');
+        $seoDesc = html_entity_decode(trim($__env->yieldContent('description', 'Portal resmi Program Studi Sarjana Terapan (D4) Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi IPB University: kurikulum, dosen, karya mahasiswa, dan berita.')), ENT_QUOTES, 'UTF-8');
         $seoCanonical = trim($__env->yieldContent('canonical', url()->current()));
         $seoImage = trim($__env->yieldContent('og_image', asset('images/og-trpl.jpg')));
         $orgSchema = [
