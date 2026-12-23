@@ -4,58 +4,61 @@
 @section('description', 'Portal resmi D4 Teknologi Rekayasa Perangkat Lunak Sekolah Vokasi IPB (Akreditasi Unggul LAM INFOKOM hingga 2030): kurikulum, dosen, karya mahasiswa, dan berita.')
 
 @section('content')
-{{-- 1. HERO FULL-BLEED DENGAN TAB SUDUT MEMBULAT (REFERENSI GOJEK) --}}
-<section class="relative bg-go-slate overflow-hidden">
-    <div class="relative min-h-[460px] sm:min-h-[540px] lg:min-h-[620px] flex flex-col justify-between">
+{{-- 1. HERO FULL-BLEED DENGAN LEMBARAN BIRU MELENGKUNG DI BAWAH (TANPA MENUTUPI TUGU IPB) --}}
+<section class="relative bg-go-dark overflow-hidden">
+    <div class="relative h-[250px] sm:h-[360px] lg:h-[455px] xl:h-[465px] min-[1800px]:h-[540px] bg-go-slate">
         <img src="{{ asset('images/gunung-gede.webp') }}"
              width="1280"
              height="854"
              fetchpriority="high"
              alt="Gedung dan air mancur Kampus Gunung Gede Sekolah Vokasi IPB University"
-             class="absolute inset-0 w-full h-full object-cover object-center">
-        {{-- Scrim atas-bawah halus untuk keterbacaan logo dan tab --}}
-        <div class="absolute inset-0 bg-gradient-to-b from-[#101820]/70 via-[#101820]/15 to-[#101820]/80" aria-hidden="true"></div>
+             class="absolute inset-0 w-full h-full object-cover object-[50%_46%]">
+        {{-- Scrim atas halus agar 3 logo kontras, bagian tengah foto dan tugu IPB tetap cerah utuh --}}
+        <div class="absolute inset-x-0 top-0 h-32 sm:h-36 bg-gradient-to-b from-[#101820]/70 via-[#101820]/30 to-transparent" aria-hidden="true"></div>
+        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#101820]/45 to-transparent" aria-hidden="true"></div>
 
         {{-- Lockup 3 Logo Resmi Transparan dengan bingkai kontras tipis --}}
-        <div class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-6 lg:px-8 pt-7 sm:pt-9">
-            <div class="inline-flex items-center gap-4 sm:gap-5">
+        <div class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-6 lg:px-8 pt-5 sm:pt-7">
+            <div class="inline-flex items-center gap-3 sm:gap-5">
                 <img src="{{ asset('images/logo_IPB3.png') }}"
                      width="56"
                      height="56"
                      alt="Logo IPB University"
-                     class="h-11 sm:h-14 w-auto object-contain logo-circle-rim">
-                <span class="h-8 sm:h-10 w-px bg-white/35" aria-hidden="true"></span>
+                     class="h-10 sm:h-12 lg:h-14 w-auto object-contain logo-circle-rim">
+                <span class="h-7 sm:h-9 w-px bg-white/40" aria-hidden="true"></span>
                 <img src="{{ asset('images/logosv.png') }}"
                      width="38"
                      height="56"
                      alt="Logo Sekolah Vokasi IPB University"
-                     class="h-11 sm:h-14 w-auto object-contain logo-sv-rim">
-                <span class="h-8 sm:h-10 w-px bg-white/35" aria-hidden="true"></span>
+                     class="h-10 sm:h-12 lg:h-14 w-auto object-contain logo-sv-rim">
+                <span class="h-7 sm:h-9 w-px bg-white/40" aria-hidden="true"></span>
                 <img src="{{ asset('images/logotpl.png') }}"
                      width="56"
                      height="56"
                      alt="Logo Program Studi TRPL"
-                     class="h-11 sm:h-14 w-auto object-contain logo-circle-rim">
+                     class="h-10 sm:h-12 lg:h-14 w-auto object-contain logo-circle-rim">
             </div>
         </div>
+    </div>
 
-        {{-- Tab Judul Bulat Khas Referensi Gojek di Sudut Bawah Kanan --}}
-        <div class="relative z-10 w-full mt-16 md:mt-24 flex justify-end">
-            <div class="w-full md:w-[74%] lg:w-[60%] bg-ipb text-white px-6 sm:px-10 lg:px-12 py-8 sm:py-10 lg:py-12 rounded-t-[36px] md:rounded-tr-none md:rounded-tl-[72px]">
-                <p class="font-mono text-xs sm:text-sm text-white/85 mb-2.5">
+    {{-- Lembaran Judul Biru Melengkung Penuh di Bawah Foto (muat utuh 1 layar laptop) --}}
+    <div class="relative z-10 -mt-8 sm:-mt-10 bg-ipb text-white rounded-t-[32px] sm:rounded-t-[52px] lg:rounded-t-[72px]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-6 sm:py-7 lg:py-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+            <div class="min-w-0">
+                <p class="font-mono text-xs sm:text-sm text-white/85 mb-1.5">
                     Program Sarjana Terapan (D4) · Sekolah Vokasi IPB
                 </p>
-                <h1 class="font-display font-extrabold text-[2rem] sm:text-4xl lg:text-[3.1rem] leading-[1.08] tracking-[-0.03em] text-white">
+                <h1 class="font-display font-extrabold text-[1.75rem] sm:text-3xl lg:text-[2.45rem] leading-[1.1] tracking-[-0.03em] text-white">
                     Teknologi Rekayasa Perangkat Lunak
                 </h1>
-                <div class="mt-6 flex flex-wrap items-center gap-4">
-                    <x-button :href="route('karya.public')" variant="white">
-                        <span>Telusuri Karya Mahasiswa</span>
-                    </x-button>
-                    <a href="{{ route('pendaftaran') }}" class="min-h-[44px] inline-flex items-center text-sm font-bold text-white underline underline-offset-4 decoration-2 hover:text-white/80">
-                        Panduan Pendaftaran
-                    </a>
-                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 shrink-0">
+                <x-button :href="route('karya.public')" variant="white">
+                    <span>Telusuri Karya Mahasiswa</span>
+                </x-button>
+                <a href="{{ route('pendaftaran') }}" class="min-h-[44px] inline-flex items-center text-sm font-bold text-white underline underline-offset-4 decoration-2 hover:text-white/80 whitespace-nowrap">
+                    Panduan Pendaftaran
+                </a>
             </div>
         </div>
     </div>
