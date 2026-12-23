@@ -5,15 +5,24 @@
             <div class="flex flex-wrap items-center gap-5 sm:gap-6">
                 <img src="{{ asset('images/logo_IPB3.png') }}"
                      alt="Logo IPB University"
-                     class="h-14 sm:h-16 w-auto object-contain brightness-125 contrast-110">
+                     width="64"
+                     height="64"
+                     loading="lazy"
+                     class="h-14 sm:h-16 w-auto object-contain logo-circle-rim">
                 <span class="h-10 w-px bg-white/20" aria-hidden="true"></span>
                 <img src="{{ asset('images/logosv.png') }}"
                      alt="Logo Sekolah Vokasi IPB University"
-                     class="h-14 sm:h-16 w-auto object-contain">
+                     width="44"
+                     height="64"
+                     loading="lazy"
+                     class="h-14 sm:h-16 w-auto object-contain logo-sv-rim">
                 <span class="h-10 w-px bg-white/20" aria-hidden="true"></span>
                 <img src="{{ asset('images/logotpl.png') }}"
                      alt="Logo Program Studi TRPL Sekolah Vokasi IPB"
-                     class="h-14 sm:h-16 w-auto object-contain">
+                     width="64"
+                     height="64"
+                     loading="lazy"
+                     class="h-14 sm:h-16 w-auto object-contain logo-circle-rim">
             </div>
 
             <div class="max-w-sm md:text-right">
@@ -89,9 +98,13 @@
             </div>
         </div>
 
-        <div class="pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-white/65">
+        <div class="pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-white/70">
             <p>&copy; {{ date('Y') }} Program Studi Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi IPB University.</p>
-            <p class="font-mono">Kampus Bogor &amp; Sukabumi</p>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="{{ route('privasi') }}" class="hover:text-white hover:underline underline-offset-4">Kebijakan Privasi</a>
+                <a href="{{ route('ketentuan') }}" class="hover:text-white hover:underline underline-offset-4">Syarat &amp; Ketentuan</a>
+                <span class="font-mono text-white/60">Bogor &amp; Sukabumi</span>
+            </div>
         </div>
     </div>
 </footer>

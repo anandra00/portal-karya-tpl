@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Kurikulum & Mata Kuliah - TRPL SV IPB')
+@section('description', 'Susunan kurikulum 8 semester D4 Teknologi Rekayasa Perangkat Lunak Sekolah Vokasi IPB lengkap dengan kode mata kuliah, teori, praktik, dan total SKS.')
 
 @section('hero')
 <x-page-header

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Berita & Kegiatan - TRPL SV IPB')
+@section('description', 'Arsip berita, pengumuman akademik, prestasi mahasiswa, dan kegiatan Program Studi D4 Teknologi Rekayasa Perangkat Lunak Sekolah Vokasi IPB.')
 
 @section('hero')
 <x-page-header
@@ -72,7 +73,7 @@
                     <div class="md:col-span-3">
                         @if($hasImg)
                             <a href="{{ route('berita.show', $item->id) }}" class="block aspect-[16/10] overflow-hidden border border-rule dark:border-night-rule bg-paper dark:bg-night-canvas">
-                                <img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->judul }}" class="w-full h-full object-cover" loading="lazy">
+                                <img src="{{ asset('storage/' . $item->gambar) }}" width="400" height="250" alt="{{ $item->judul }}" class="w-full h-full object-cover" loading="lazy">
                             </a>
                         @endif
                     </div>

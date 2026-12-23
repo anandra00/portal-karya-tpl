@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Dokumen Akademik - TRPL SV IPB')
+@section('description', 'Daftar pedoman akademik, RPS, panduan magang, dan template laporan proyek akhir Program Studi D4 TRPL Sekolah Vokasi IPB University.')
 
 @section('hero')
 <x-page-header

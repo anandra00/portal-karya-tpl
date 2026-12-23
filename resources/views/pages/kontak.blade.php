@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Kontak - TRPL SV IPB')
+@section('description', 'Alamat Kampus Bogor dan Sukabumi, telepon, email resmi, dan formulir pesan Program Studi D4 TRPL Sekolah Vokasi IPB University.')
 
 @section('hero')
 <x-page-header
@@ -83,7 +84,12 @@
                               class="w-full px-3.5 py-2.5 bg-paper dark:bg-night-canvas border border-rule dark:border-night-rule rounded-sm text-sm text-ink dark:text-night-ink focus:border-ipb focus:ring-ipb">{{ old('isi_pesan') }}</textarea>
                 </div>
 
-                <x-button type="submit" variant="primary">Kirim Pesan</x-button>
+                <div class="space-y-3">
+                    <x-button type="submit" variant="primary">Kirim Pesan</x-button>
+                    <p class="text-xs text-ink-muted dark:text-night-muted">
+                        Data pesan digunakan hanya untuk menindaklanjuti pertanyaan Anda sesuai <a href="{{ route('privasi') }}" class="text-ipb dark:text-[#8FB0FF] underline underline-offset-4">Kebijakan Privasi</a>.
+                    </p>
+                </div>
             </form>
         </div>
     </div>

@@ -1,13 +1,12 @@
 @extends('layouts.app')
 
 @section('title', $berita->judul . ' - Berita TRPL SV IPB')
+@section('description', Str::limit(strip_tags($berita->isi), 150))
 
 @section('meta')
     <meta property="og:title" content="{{ $berita->judul }} - Berita TRPL IPB">
     <meta property="og:description" content="{{ Str::limit(strip_tags($berita->isi), 150) }}">
-    @if($berita->gambar && \Illuminate\Support\Facades\Storage::disk('public')->exists($berita->gambar))
-        <meta property="og:image" content="{{ asset('storage/' . $berita->gambar) }}">
-    @endif
+    <meta property="og:image" content="{{ ($berita->gambar && \Illuminate\Support\Facades\Storage::disk('public')->exists($berita->gambar)) ? asset('storage/' . $berita->gambar) : asset('images/og-trpl.jpg') }}">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:type" content="article">
 @endsection
@@ -32,7 +31,7 @@
         <article class="lg:col-span-8 bg-white dark:bg-night-surface border border-rule dark:border-night-rule p-6 sm:p-10">
             @if($hasImg)
                 <div class="mb-8 border border-rule dark:border-night-rule overflow-hidden">
-                    <img src="{{ asset('storage/' . $berita->gambar) }}" alt="{{ $berita->judul }}" class="w-full max-h-[480px] object-cover">
+                    <img src="{{ asset('storage/' . $berita->gambar) }}" width="800" height="480" alt="{{ $berita->judul }}" class="w-full max-h-[480px] object-cover">
                 </div>
             @endif
 

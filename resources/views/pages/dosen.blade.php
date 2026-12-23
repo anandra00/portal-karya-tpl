@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Direktori Dosen - TRPL SV IPB')
+@section('description', 'Direktori dosen Program Studi D4 Teknologi Rekayasa Perangkat Lunak Sekolah Vokasi IPB University lengkap dengan filter nama dan bidang riset.')
 
 @section('hero')
 <x-page-header
@@ -15,8 +16,13 @@
         $fotoUrl = null;
         if ($d->foto && is_file(public_path('storage/' . $d->foto))) {
             $fotoUrl = asset('storage/' . $d->foto);
-        } elseif ($d->foto && is_file(public_path('images/' . basename($d->foto)))) {
-            $fotoUrl = asset('images/' . basename($d->foto));
+        } elseif ($d->foto) {
+            $dosenStem = \Illuminate\Support\Str::slug(pathinfo(basename($d->foto), PATHINFO_FILENAME));
+            if (is_file(public_path('images/dosen-' . $dosenStem . '.webp'))) {
+                $fotoUrl = asset('images/dosen-' . $dosenStem . '.webp');
+            } elseif (is_file(public_path('images/' . basename($d->foto)))) {
+                $fotoUrl = asset('images/' . rawurlencode(basename($d->foto)));
+            }
         }
 
         $initials = collect(explode(' ', preg_replace('/[^A-Za-z\s]/', '', $d->nama)))
@@ -112,7 +118,7 @@
             <article class="rounded-[24px] bg-soft dark:bg-night-surface border border-rule dark:border-night-rule p-5 flex items-start gap-4 hover:border-ipb transition-colors">
                 <div class="w-20 h-24 rounded-2xl bg-white dark:bg-night-canvas border border-rule dark:border-night-rule overflow-hidden shrink-0">
                     <template x-if="dosen.fotoUrl">
-                        <img :src="dosen.fotoUrl" :alt="'Foto ' + dosen.nama" class="w-full h-full object-cover object-top">
+                        <img :src="dosen.fotoUrl" :alt="'Foto ' + dosen.nama" width="209" height="243" loading="lazy" class="w-full h-full object-cover object-top">
                     </template>
                     <template x-if="!dosen.fotoUrl">
                         <div class="w-full h-full flex items-center justify-center font-display font-extrabold text-lg text-ink dark:text-night-ink" x-text="dosen.initials"></div>

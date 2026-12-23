@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Pendaftaran Mahasiswa Baru - TRPL SV IPB')
+@section('description', 'Informasi awal penerimaan mahasiswa baru D4 Teknologi Rekayasa Perangkat Lunak Sekolah Vokasi IPB melalui jalur SNBP, SNBT, dan Seleksi Mandiri.')
 
 @section('hero')
 <x-page-header
@@ -48,7 +49,7 @@
 
         <div class="lg:col-span-5">
             <div class="bg-white dark:bg-night-surface border border-rule dark:border-night-rule">
-                <img src="{{ asset('images/gunung-gede.webp') }}" alt="Kampus Sekolah Vokasi IPB Gunung Gede Bogor" class="w-full aspect-[16/10] object-cover border-b border-rule dark:border-night-rule">
+                <img src="{{ asset('images/gunung-gede.webp') }}" width="1280" height="854" loading="lazy" alt="Kampus Sekolah Vokasi IPB Gunung Gede Bogor" class="w-full aspect-[16/10] object-cover border-b border-rule dark:border-night-rule">
                 <div class="p-6 space-y-3 text-sm">
                     <h3 class="font-serif font-bold text-lg text-ink dark:text-night-ink">Lokasi Perkuliahan</h3>
                     <p class="text-ink-muted dark:text-night-muted leading-relaxed">

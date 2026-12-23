@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Agenda Akademik & Kegiatan - TRPL SV IPB')
+@section('description', 'Jadwal seminar, kuliah tamu, lokakarya, pameran karya, dan kegiatan Program Studi D4 Teknologi Rekayasa Perangkat Lunak Sekolah Vokasi IPB.')
 
 @section('hero')
 <x-page-header

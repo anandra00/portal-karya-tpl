@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Karya Mahasiswa - TRPL SV IPB')
+@section('description', 'Katalog karya mahasiswa D4 TRPL Sekolah Vokasi IPB tervalidasi meliputi aplikasi web, mobile, IoT, gim, dan kecerdasan buatan.')
 
 @section('hero')
 <x-page-header
@@ -101,6 +102,9 @@
                     <a href="{{ route('karya.public.show', $k->id) }}" class="{{ $tone['inner'] }} rounded-[22px] aspect-[16/10] overflow-hidden flex flex-col justify-between p-6">
                         @if($hasPreview)
                             <img src="{{ asset('storage/' . $k->preview_karya) }}"
+                                 width="480"
+                                 height="300"
+                                 loading="lazy"
                                  alt="{{ $k->judul }}"
                                  class="w-full h-full object-cover rounded-[14px]">
                         @else

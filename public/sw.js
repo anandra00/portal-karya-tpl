@@ -1,8 +1,9 @@
-const CACHE_NAME = 'tpl-ipb-cache-v2';
+const CACHE_NAME = 'tpl-ipb-cache-v3';
 const urlsToCache = [
     '/css/global-ui.css',
     '/images/logotpl.png',
-    '/images/pwa_icon.png',
+    '/images/pwa-icon-192.png',
+    '/images/pwa-icon-512.png',
     '/manifest.json'
 ];
 

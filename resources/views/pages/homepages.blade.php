@@ -1,35 +1,41 @@
 @extends('layouts.app')
 
 @section('title', 'Program Studi Teknologi Rekayasa Perangkat Lunak - Sekolah Vokasi IPB')
-
-@section('meta')
-    <meta name="description" content="Portal resmi Program Studi Sarjana Terapan (D4) Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi IPB University: kurikulum 8 semester, direktori dosen, karya mahasiswa, dan berita.">
-@endsection
+@section('description', 'Portal resmi D4 Teknologi Rekayasa Perangkat Lunak Sekolah Vokasi IPB (Akreditasi Unggul LAM INFOKOM hingga 2030): kurikulum, dosen, karya mahasiswa, dan berita.')
 
 @section('content')
 {{-- 1. HERO FULL-BLEED DENGAN TAB SUDUT MEMBULAT (REFERENSI GOJEK) --}}
 <section class="relative bg-go-slate overflow-hidden">
     <div class="relative min-h-[460px] sm:min-h-[540px] lg:min-h-[620px] flex flex-col justify-between">
         <img src="{{ asset('images/gunung-gede.webp') }}"
+             width="1280"
+             height="854"
+             fetchpriority="high"
              alt="Gedung dan air mancur Kampus Gunung Gede Sekolah Vokasi IPB University"
              class="absolute inset-0 w-full h-full object-cover object-center">
         {{-- Scrim atas-bawah halus untuk keterbacaan logo dan tab --}}
         <div class="absolute inset-0 bg-gradient-to-b from-[#101820]/70 via-[#101820]/15 to-[#101820]/80" aria-hidden="true"></div>
 
-        {{-- Lockup 3 Logo Resmi Transparan (Kampus, Fakultas, Prodi) tanpa kotak latar --}}
+        {{-- Lockup 3 Logo Resmi Transparan dengan bingkai kontras tipis --}}
         <div class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-6 lg:px-8 pt-7 sm:pt-9">
             <div class="inline-flex items-center gap-4 sm:gap-5">
                 <img src="{{ asset('images/logo_IPB3.png') }}"
+                     width="56"
+                     height="56"
                      alt="Logo IPB University"
-                     class="h-11 sm:h-14 w-auto object-contain brightness-125 contrast-110">
+                     class="h-11 sm:h-14 w-auto object-contain logo-circle-rim">
                 <span class="h-8 sm:h-10 w-px bg-white/35" aria-hidden="true"></span>
                 <img src="{{ asset('images/logosv.png') }}"
+                     width="38"
+                     height="56"
                      alt="Logo Sekolah Vokasi IPB University"
-                     class="h-11 sm:h-14 w-auto object-contain">
+                     class="h-11 sm:h-14 w-auto object-contain logo-sv-rim">
                 <span class="h-8 sm:h-10 w-px bg-white/35" aria-hidden="true"></span>
                 <img src="{{ asset('images/logotpl.png') }}"
+                     width="56"
+                     height="56"
                      alt="Logo Program Studi TRPL"
-                     class="h-11 sm:h-14 w-auto object-contain">
+                     class="h-11 sm:h-14 w-auto object-contain logo-circle-rim">
             </div>
         </div>
 
@@ -117,13 +123,23 @@
                 </div>
             </div>
 
-            <div class="rounded-[28px] bg-go-dark text-white p-7 sm:p-8 flex flex-col justify-between min-h-[190px]">
+            <div class="rounded-[28px] bg-go-dark dark:bg-[#1B2636] text-white border border-transparent dark:border-white/15 p-7 sm:p-8 flex flex-col justify-between min-h-[190px]">
                 <span class="font-mono text-xs font-medium text-[#F472B6]">04 / ARSIP</span>
                 <div class="mt-6">
                     <p class="font-display font-extrabold text-5xl tabular tracking-[-0.03em]">{{ sprintf('%02d', $karyas_count) }}</p>
                     <p class="text-sm font-semibold mt-2 text-white/80">Karya terpublikasi</p>
                 </div>
             </div>
+        </div>
+
+        <div class="mt-6 rounded-2xl bg-soft dark:bg-night-surface border border-rule dark:border-night-rule px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-ink dark:text-night-ink">
+                <span class="font-bold">Akreditasi Unggul</span>
+                <span class="text-ink-muted dark:text-night-muted">LAM INFOKOM, berlaku hingga 2030</span>
+                <span class="hidden md:inline text-rule dark:text-night-rule">|</span>
+                <span class="text-ink-muted dark:text-night-muted">Lab: CB Pemrograman, CB K70, &amp; lainnya</span>
+            </div>
+            <a href="{{ route('tentang') }}" class="font-semibold text-ipb dark:text-[#8FB0FF] hover:underline underline-offset-4 shrink-0">Lihat mitra &amp; profil</a>
         </div>
     </section>
 
@@ -189,6 +205,9 @@
                 @foreach($dosensPreview as $dosen)
                     @php
                         $fotoExists = $dosen->foto && is_file(public_path('storage/' . $dosen->foto));
+                        $dosenStem = $dosen->foto ? \Illuminate\Support\Str::slug(pathinfo(basename($dosen->foto), PATHINFO_FILENAME)) : null;
+                        $webpFallback = $dosenStem ? 'images/dosen-' . $dosenStem . '.webp' : null;
+                        $hasWebpImg = $webpFallback && is_file(public_path($webpFallback));
                         $publicImgFallback = $dosen->foto ? 'images/' . basename($dosen->foto) : null;
                         $hasFallbackImg = $publicImgFallback && is_file(public_path($publicImgFallback));
                         $initials = collect(explode(' ', preg_replace('/[^A-Za-z\s]/', '', $dosen->nama)))
@@ -200,9 +219,11 @@
                     <a href="{{ route('homepage.dosen') }}" class="group block">
                         <div class="aspect-square rounded-[28px] bg-soft dark:bg-night-surface overflow-hidden border border-rule dark:border-night-rule">
                             @if($fotoExists)
-                                <img src="{{ asset('storage/' . $dosen->foto) }}" alt="Foto {{ $dosen->nama }}" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300">
+                                <img src="{{ asset('storage/' . $dosen->foto) }}" width="284" height="284" loading="lazy" alt="Foto {{ $dosen->nama }}" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300">
+                            @elseif($hasWebpImg)
+                                <img src="{{ asset($webpFallback) }}" width="209" height="243" loading="lazy" alt="Foto {{ $dosen->nama }}" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300">
                             @elseif($hasFallbackImg)
-                                <img src="{{ asset($publicImgFallback) }}" alt="Foto {{ $dosen->nama }}" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300">
+                                <img src="{{ asset('images/' . rawurlencode(basename($dosen->foto))) }}" width="209" height="243" loading="lazy" alt="Foto {{ $dosen->nama }}" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300">
                             @else
                                 <div class="w-full h-full flex items-center justify-center font-display text-4xl font-extrabold text-ink dark:text-night-ink">
                                     {{ $initials }}
@@ -330,6 +351,9 @@
                         <div class="{{ $tone['inner'] }} rounded-[22px] aspect-[4/3] overflow-hidden flex flex-col justify-between p-5">
                             @if($hasImg)
                                 <img src="{{ asset('storage/' . $item->preview_karya) }}"
+                                     width="320"
+                                     height="240"
+                                     loading="lazy"
                                      alt="{{ $item->judul }}"
                                      class="w-full h-full object-cover rounded-[14px]">
                             @else

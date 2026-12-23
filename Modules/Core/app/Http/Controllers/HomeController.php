@@ -132,6 +132,82 @@ class HomeController extends Controller
         );
     }
 
+    public function privasi()
+    {
+        return view('pages.kebijakan-privasi');
+    }
+
+    public function ketentuan()
+    {
+        return view('pages.syarat-ketentuan');
+    }
+
+    public function robots()
+    {
+        $content = "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /profile\nDisallow: /unggah-karya\n\nSitemap: " . url('/sitemap.xml') . "\n";
+
+        return response($content, 200, ['Content-Type' => 'text/plain; charset=utf-8']);
+    }
+
+    public function sitemap()
+    {
+        $staticUrls = [
+            ['loc' => route('home'), 'priority' => '1.0', 'changefreq' => 'weekly'],
+            ['loc' => route('tentang'), 'priority' => '0.9', 'changefreq' => 'monthly'],
+            ['loc' => route('matakuliah.user'), 'priority' => '0.9', 'changefreq' => 'monthly'],
+            ['loc' => route('homepage.dosen'), 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => route('karya.public'), 'priority' => '0.9', 'changefreq' => 'weekly'],
+            ['loc' => route('berita.user'), 'priority' => '0.8', 'changefreq' => 'weekly'],
+            ['loc' => route('agenda'), 'priority' => '0.6', 'changefreq' => 'weekly'],
+            ['loc' => route('dokumen'), 'priority' => '0.6', 'changefreq' => 'monthly'],
+            ['loc' => route('pendaftaran'), 'priority' => '0.9', 'changefreq' => 'monthly'],
+            ['loc' => route('faq'), 'priority' => '0.6', 'changefreq' => 'monthly'],
+            ['loc' => route('kontak'), 'priority' => '0.7', 'changefreq' => 'monthly'],
+            ['loc' => route('privasi'), 'priority' => '0.3', 'changefreq' => 'yearly'],
+            ['loc' => route('ketentuan'), 'priority' => '0.3', 'changefreq' => 'yearly'],
+        ];
+
+        $karyas = Karya::where('status_validasi', 'accepted')
+            ->select('id', 'updated_at')
+            ->orderByDesc('updated_at')
+            ->get();
+
+        $beritas = Berita::select('id', 'updated_at', 'tanggal_publikasi')
+            ->orderByDesc('tanggal_publikasi')
+            ->get();
+
+        $lines = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        ];
+
+        foreach ($staticUrls as $entry) {
+            $loc = htmlspecialchars($entry['loc'], ENT_XML1 | ENT_QUOTES, 'UTF-8');
+            $lines[] = "  <url><loc>{$loc}</loc><changefreq>{$entry['changefreq']}</changefreq><priority>{$entry['priority']}</priority></url>";
+        }
+
+        foreach ($karyas as $item) {
+            $loc = htmlspecialchars(route('karya.public.show', $item->id), ENT_XML1 | ENT_QUOTES, 'UTF-8');
+            $lastmod = $item->updated_at ? $item->updated_at->toAtomString() : null;
+            $lmTag = $lastmod ? "<lastmod>{$lastmod}</lastmod>" : '';
+            $lines[] = "  <url><loc>{$loc}</loc>{$lmTag}<changefreq>monthly</changefreq><priority>0.7</priority></url>";
+        }
+
+        foreach ($beritas as $item) {
+            $loc = htmlspecialchars(route('berita.show', $item->id), ENT_XML1 | ENT_QUOTES, 'UTF-8');
+            $lastmod = $item->updated_at ? $item->updated_at->toAtomString() : null;
+            $lmTag = $lastmod ? "<lastmod>{$lastmod}</lastmod>" : '';
+            $lines[] = "  <url><loc>{$loc}</loc>{$lmTag}<changefreq>monthly</changefreq><priority>0.7</priority></url>";
+        }
+
+        $lines[] = '</urlset>';
+
+        return response(implode("\n", $lines) . "\n", 200, [
+            'Content-Type' => 'application/xml; charset=utf-8',
+            'Cache-Control' => 'public, max-age=3600',
+        ]);
+    }
+
     public function readAllNotifications()
     {
         if (auth()->check()) {

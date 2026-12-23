@@ -40,6 +40,10 @@ Route::get('/dokumen', [HomeController::class, 'dokumen'])->name('dokumen');
 Route::get('/pendaftaran', [HomeController::class, 'pendaftaran'])->name('pendaftaran');
 Route::get('/kontak', [HomeController::class, 'kontak'])->name('kontak');
 Route::post('/kontak', [HomeController::class, 'submitKontak'])->middleware('throttle:5,1')->name('kontak.submit');
+Route::get('/kebijakan-privasi', [HomeController::class, 'privasi'])->name('privasi');
+Route::get('/syarat-ketentuan', [HomeController::class, 'ketentuan'])->name('ketentuan');
+Route::get('/sitemap.xml', [HomeController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [HomeController::class, 'robots'])->name('robots');
 
 // Berita & Karya (Public)
 Route::get('/berita', [BeritaUserController::class, 'index'])->name('berita.user');

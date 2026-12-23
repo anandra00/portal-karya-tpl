@@ -1,13 +1,12 @@
 @extends('layouts.app')
 
 @section('title', $karya->judul . ' - Karya Mahasiswa TRPL SV IPB')
+@section('description', Str::limit(strip_tags($karya->deskripsi), 150))
 
 @section('meta')
     <meta property="og:title" content="{{ $karya->judul }} - Karya Mahasiswa TRPL IPB">
     <meta property="og:description" content="{{ Str::limit(strip_tags($karya->deskripsi), 150) }}">
-    @if($karya->preview_karya && \Illuminate\Support\Facades\Storage::disk('public')->exists($karya->preview_karya))
-        <meta property="og:image" content="{{ asset('storage/' . $karya->preview_karya) }}">
-    @endif
+    <meta property="og:image" content="{{ ($karya->preview_karya && \Illuminate\Support\Facades\Storage::disk('public')->exists($karya->preview_karya)) ? asset('storage/' . $karya->preview_karya) : asset('images/og-trpl.jpg') }}">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:type" content="website">
 @endsection
@@ -38,6 +37,8 @@
                 @if($hasPreview)
                     <button type="button" @click="lightboxOpen = true" class="block w-full text-left group relative" aria-label="Perbesar tangkapan layar karya">
                         <img src="{{ asset('storage/' . $karya->preview_karya) }}"
+                             width="800"
+                             height="450"
                              alt="Tangkapan layar {{ $karya->judul }}"
                              class="w-full max-h-[540px] object-cover">
                         <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-ink/85 text-white text-xs font-mono">

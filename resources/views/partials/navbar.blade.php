@@ -27,7 +27,7 @@
         <div class="flex items-center justify-between h-[80px] gap-4">
             {{-- Identitas Program Studi (logo transparan tanpa kotak latar) --}}
             <a href="{{ route('home') }}" class="flex items-center gap-3 min-h-[44px] shrink-0">
-                <img src="{{ asset('images/logotpl.png') }}" alt="Logo Prodi TRPL Sekolah Vokasi IPB" class="w-10 h-10 object-contain">
+                <img src="{{ asset('images/logotpl.png') }}" alt="Logo Prodi TRPL Sekolah Vokasi IPB" width="40" height="40" class="w-10 h-10 object-contain logo-circle-rim">
                 <span class="leading-tight">
                     <span class="block text-sm font-extrabold text-white tracking-[-0.01em]">TRPL SV IPB</span>
                     <span class="hidden sm:block text-xs text-white/70">Sekolah Vokasi IPB</span>

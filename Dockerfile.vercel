@@ -26,6 +26,7 @@ COPY . .
 COPY --from=assets /app/public/build ./public/build
 
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && printf "expose_php = Off\n" > "$PHP_INI_DIR/conf.d/security.ini" \
     && composer install --no-dev --optimize-autoloader --no-interaction --no-scripts \
     && mkdir -p storage/framework/views storage/framework/cache/data storage/framework/sessions storage/logs bootstrap/cache \
     && rm -f bootstrap/cache/packages.php bootstrap/cache/services.php \

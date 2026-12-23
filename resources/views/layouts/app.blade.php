@@ -6,15 +6,71 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Portal TRPL - Sekolah Vokasi IPB University')</title>
-    @yield('meta')
+    @php
+        $seoTitle = trim($__env->yieldContent('title', 'Portal TRPL - Sekolah Vokasi IPB University'));
+        $seoDesc = trim($__env->yieldContent('description', 'Portal resmi Program Studi Sarjana Terapan (D4) Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi IPB University: kurikulum, dosen, karya mahasiswa, dan berita.'));
+        $seoCanonical = trim($__env->yieldContent('canonical', url()->current()));
+        $seoImage = trim($__env->yieldContent('og_image', asset('images/og-trpl.jpg')));
+        $orgSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'EducationalOrganization',
+            'name' => 'Program Studi Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi IPB University',
+            'alternateName' => 'TRPL SV IPB',
+            'url' => url('/'),
+            'logo' => asset('images/logotpl.png'),
+            'email' => 'sv@apps.ipb.ac.id',
+            'telephone' => '+62-251-8348007',
+            'address' => [
+                [
+                    '@type' => 'PostalAddress',
+                    'streetAddress' => 'Jl. Raya Pajajaran',
+                    'addressLocality' => 'Bogor',
+                    'addressRegion' => 'Jawa Barat',
+                    'postalCode' => '16128',
+                    'addressCountry' => 'ID',
+                ],
+                [
+                    '@type' => 'PostalAddress',
+                    'streetAddress' => 'Jl. Sarasa No. 45, Babakan, Kec. Cibeureum',
+                    'addressLocality' => 'Sukabumi',
+                    'addressRegion' => 'Jawa Barat',
+                    'postalCode' => '43142',
+                    'addressCountry' => 'ID',
+                ],
+            ],
+            'sameAs' => [
+                'https://www.instagram.com/tpl.svipb',
+                'https://www.tiktok.com/@tpl.svipb',
+            ],
+        ];
+    @endphp
+    <title>{{ $seoTitle }}</title>
+    <meta name="description" content="{{ $seoDesc }}">
+    <link rel="canonical" href="{{ $seoCanonical }}">
+    <meta property="og:site_name" content="Portal TRPL SV IPB">
+    <meta property="og:locale" content="id_ID">
+    @hasSection('meta')
+        @yield('meta')
+    @else
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="{{ $seoTitle }}">
+        <meta property="og:description" content="{{ $seoDesc }}">
+        <meta property="og:url" content="{{ $seoCanonical }}">
+        <meta property="og:image" content="{{ $seoImage }}">
+    @endif
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDesc }}">
+    <meta name="twitter:image" content="{{ $seoImage }}">
+    <script type="application/ld+json">@json($orgSchema)</script>
 
     <link rel="icon" type="image/png" href="{{ asset('images/logotpl.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/pwa-icon-192.png') }}">
     <link rel="manifest" href="{{ asset('manifest.json') }}">
     <meta name="theme-color" content="#101820">
 
     {{-- Inisialisasi tema sebelum paint untuk mencegah kedipan --}}
-    <script>
+    <script nonce="{{ $cspNonce ?? '' }}">
         (function () {
             try {
                 var saved = localStorage.getItem('theme');
@@ -68,7 +124,7 @@
     {{-- Real-time Toast Container (dibangun aman via textContent) --}}
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 w-80 max-w-[calc(100vw-2.5rem)] pointer-events-none"></div>
 
-    <script>
+    <script nonce="{{ $cspNonce ?? '' }}">
         (function () {
             function syncThemeLabels() {
                 var isDark = document.documentElement.classList.contains('dark');
@@ -139,7 +195,7 @@
     </script>
 
     @if(config('app.env') === 'production')
-    <script>
+    <script nonce="{{ $cspNonce ?? '' }}">
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', function () {
                 navigator.serviceWorker.register('/sw.js').catch(function () {});

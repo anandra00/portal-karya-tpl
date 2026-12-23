@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Profil Program Studi - TRPL SV IPB')
+@section('description', 'Profil D4 Teknologi Rekayasa Perangkat Lunak Sekolah Vokasi IPB: akreditasi Unggul LAM INFOKOM hingga 2030, laboratorium, mitra industri, visi, dan misi.')
 
 @section('hero')
 <x-page-header
@@ -15,7 +16,7 @@
     {{-- Ringkasan & Foto Bersih --}}
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-6 space-y-5">
-            <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink dark:text-night-ink">Gambaran Singkat</h2>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink dark:text-night-ink">Gambaran Singkat</h2>
             <p class="text-base text-ink-muted dark:text-night-muted leading-relaxed">
                 {{ $profil->deskripsi ?? 'Program Studi Sarjana Terapan (D4) Teknologi Rekayasa Perangkat Lunak di Sekolah Vokasi IPB University berfokus pada praktik pengembangan perangkat lunak dari analisis kebutuhan hingga pengujian dan pemeliharaan.' }}
             </p>
@@ -26,7 +27,7 @@
                 </div>
                 <div class="px-4 py-3 grid grid-cols-3 gap-4">
                     <span class="font-mono text-xs text-ink-muted dark:text-night-muted">Status Akreditasi</span>
-                    <span class="col-span-2 font-medium text-ink dark:text-night-ink">[PERLU DIISI: peringkat, nomor SK, dan masa berlaku]</span>
+                    <span class="col-span-2 font-semibold text-ink dark:text-night-ink">Unggul (LAM INFOKOM, berlaku hingga 2030)</span>
                 </div>
                 <div class="px-4 py-3 grid grid-cols-3 gap-4">
                     <span class="font-mono text-xs text-ink-muted dark:text-night-muted">Kampus</span>
@@ -34,18 +35,16 @@
                 </div>
                 <div class="px-4 py-3 grid grid-cols-3 gap-4">
                     <span class="font-mono text-xs text-ink-muted dark:text-night-muted">Laboratorium</span>
-                    <span class="col-span-2 font-medium text-ink dark:text-night-ink">[PERLU DIISI: daftar nama laboratorium dan fasilitas]</span>
-                </div>
-                <div class="px-4 py-3 grid grid-cols-3 gap-4">
-                    <span class="font-mono text-xs text-ink-muted dark:text-night-muted">Mitra Industri</span>
-                    <span class="col-span-2 font-medium text-ink dark:text-night-ink">[PERLU DIISI: daftar mitra resmi DUDI]</span>
+                    <span class="col-span-2 font-medium text-ink dark:text-night-ink">CB Pemrograman, CB K70, dan beberapa laboratorium komputer lainnya.</span>
                 </div>
             </div>
         </div>
 
         <div class="lg:col-span-6 space-y-6">
-            <figure class="border border-rule dark:border-night-rule bg-white dark:bg-night-surface">
+            <figure class="border border-rule dark:border-night-rule bg-white dark:bg-night-surface overflow-hidden">
                 <img src="{{ asset('images/hero-trpl.webp') }}"
+                     width="1043"
+                     height="554"
                      alt="Mahasiswa Program Studi Teknologi Rekayasa Perangkat Lunak di koridor kampus Sekolah Vokasi IPB"
                      class="w-full h-auto aspect-[16/10] object-cover object-top">
                 <figcaption class="px-4 py-2.5 text-xs font-mono text-ink-muted dark:text-night-muted border-t border-rule dark:border-night-rule">
@@ -75,6 +74,50 @@
                     </div>
                 @endif
             @endif
+        </div>
+    </section>
+
+    {{-- Mitra Industri & Kolaborasi --}}
+    <section class="pt-8 border-t border-rule dark:border-night-rule space-y-6">
+        <div class="max-w-2xl">
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink dark:text-night-ink">Mitra Industri &amp; Kolaborasi</h2>
+            <p class="mt-2 text-sm sm:text-base text-ink-muted dark:text-night-muted leading-relaxed">
+                Jejaring kerja sama industri, riset, dan program lintas negara di lingkungan Sekolah Vokasi IPB University.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <article class="rounded-2xl bg-white dark:bg-night-surface border border-rule dark:border-night-rule p-6">
+                <span class="font-mono text-xs text-ipb dark:text-[#8FB0FF]">01 · TEFA Kopi</span>
+                <h3 class="font-display font-bold text-lg text-ink dark:text-night-ink mt-2">PT Inti Gravfarm Indonesia</h3>
+                <p class="text-sm text-ink-muted dark:text-night-muted mt-2 leading-relaxed">
+                    Mitra strategis pengembangan TEFA Kopi pada rantai pasok kopi arabika hulu-hilir hingga pemasaran bersama petani.
+                </p>
+            </article>
+
+            <article class="rounded-2xl bg-white dark:bg-night-surface border border-rule dark:border-night-rule p-6">
+                <span class="font-mono text-xs text-ipb dark:text-[#8FB0FF]">02 · Kolaborasi SV IPB</span>
+                <h3 class="font-display font-bold text-lg text-ink dark:text-night-ink mt-2">PT Minamas Gemilang (Sime Darby)</h3>
+                <p class="text-sm text-ink-muted dark:text-night-muted mt-2 leading-relaxed">
+                    Kerja sama dengan Prodi Teknologi dan Manajemen Produksi Perkebunan (TMP), termasuk skema beasiswa dan pembelajaran ganda (BEST Program).
+                </p>
+            </article>
+
+            <article class="rounded-2xl bg-white dark:bg-night-surface border border-rule dark:border-night-rule p-6">
+                <span class="font-mono text-xs text-ipb dark:text-[#8FB0FF]">03 · Riset &amp; Hilirisasi</span>
+                <h3 class="font-display font-bold text-lg text-ink dark:text-night-ink mt-2">BRIN (Badan Riset dan Inovasi Nasional)</h3>
+                <p class="text-sm text-ink-muted dark:text-night-muted mt-2 leading-relaxed">
+                    Kolaborasi penguatan talenta riset dosen, pendanaan, dan hilirisasi inovasi agar lebih siap diserap industri.
+                </p>
+            </article>
+
+            <article class="rounded-2xl bg-white dark:bg-night-surface border border-rule dark:border-night-rule p-6">
+                <span class="font-mono text-xs text-ipb dark:text-[#8FB0FF]">04 · Program Lintas Negara</span>
+                <h3 class="font-display font-bold text-lg text-ink dark:text-night-ink mt-2">Mitra E-Commerce &amp; Teknologi</h3>
+                <p class="text-sm text-ink-muted dark:text-night-muted mt-2 leading-relaxed">
+                    Program pelatihan AI dan cross-border e-commerce bersama Alibaba.com Indonesia, JD Logistics Indonesia, People AI Global LTD, serta institusi pendidikan luar negeri (politeknik di Tiongkok).
+                </p>
+            </article>
         </div>
     </section>
 

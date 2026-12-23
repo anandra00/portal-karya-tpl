@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Pertanyaan Umum - TRPL SV IPB')
+@section('description', 'Jawaban ringkas seputar Program Studi D4 TRPL Sekolah Vokasi IPB, perbedaan dengan S1, serta syarat unggah karya mahasiswa di portal.')
 
 @section('hero')
 <x-page-header

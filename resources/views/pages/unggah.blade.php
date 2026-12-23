@@ -221,6 +221,9 @@
                         </button>
                     </div>
                 </div>
+                <p class="text-xs text-ink-muted dark:text-night-muted pt-1">
+                    Dengan mengirim karya, Anda menyatakan karya ini orisinal dan menyetujui <a href="{{ route('ketentuan') }}" class="text-ipb dark:text-[#8FB0FF] underline underline-offset-4">Syarat &amp; Ketentuan</a> serta <a href="{{ route('privasi') }}" class="text-ipb dark:text-[#8FB0FF] underline underline-offset-4">Kebijakan Privasi</a>.
+                </p>
             </form>
         </div>
     @endif
